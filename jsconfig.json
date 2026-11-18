@@ -1,21 +1,41 @@
 {
   "compilerOptions": {
-    "target": "ES2022",
+    "target": "ESNext",
     "module": "ESNext",
     "moduleResolution": "bundler",
     "jsx": "react-jsx",
+    "checkJs": false,
     "paths": {
-      "@shared/*": ["./shared/src/*"],
-      "@main-web/*": ["./apps/main-web/src/*"],
-      "@shop/*": ["./apps/shop/src/*"],
-      "@agency/*": ["./apps/agency/src/*"],
-      "@uplink/*": ["./apps/uplink/src/*"],
-      "@operators/*": ["./apps/operators/src/*"],
-      "@admin/*": ["./apps/admin/src/*"],
-      "@settings/*": ["./apps/settings/src/*"],
-      "@blog/*": ["./apps/blog/src/*"],
-      "@subdomeny/*": ["./apps/subdomeny/src/*"]
+      "@shared/*": [
+        "./subdomens-monorepo_7.3/shared/src/*",
+        "./nexus-agency-monorepo_7.2/shared/src/*",
+        "./projekt-nexus-monorepo_7.1/shared/src/*"
+      ],
+      "@shared": [
+        "./subdomens-monorepo_7.3/shared/src/index.js",
+        "./subdomens-monorepo_7.3/shared/src"
+      ],
+      "@nexus/shared/*": ["./projekt-nexus-monorepo_7.1/shared/src/*"],
+      "@subdomeny/*": ["./subdomens-monorepo_7.3/apps/subdomeny/src/*"],
+      "@mentor/*": ["./subdomens-monorepo_7.3/apps/subdomeny/mentor/src/*"],
+      "@agency/*": ["./nexus-agency-monorepo_7.2/apps/agency/src/*"],
+      "@shop/*": ["./projekt-nexus-monorepo_7.1/apps/shop/src/*"],
+      "@main-web/*": ["./projekt-nexus-monorepo_7.1/apps/main-web/src/*"],
+      "@blog/*": ["./projekt-nexus-monorepo_7.1/apps/blog/src/*"],
+      "@admin/*": ["./projekt-nexus-monorepo_7.1/apps/admin/src/*"],
+      "@operators/*": ["./projekt-nexus-monorepo_7.1/apps/operators/src/*"],
+      "@uplink/*": ["./projekt-nexus-monorepo_7.1/apps/uplink/src/*"],
+      "@settings/*": [
+        "./subdomens-monorepo_7.3/shared/src/*",
+        "./nexus-agency-monorepo_7.2/shared/src/*"
+      ],
+      "@apps/*": ["./projekt-nexus-monorepo_7.1/apps/*"]
     }
   },
-  "exclude": ["node_modules", "**/dist"]
+  "include": [
+    "subdomens-monorepo_7.3/**/*",
+    "nexus-agency-monorepo_7.2/**/*",
+    "projekt-nexus-monorepo_7.1/**/*"
+  ],
+  "exclude": ["**/node_modules", "**/dist", "**/.vercel"]
 }

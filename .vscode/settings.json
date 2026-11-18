@@ -1,11 +1,8 @@
 {
-  "tailwindCSS.experimental.configFile": {
-    "apps/shop": "apps/shop/tailwind.config.js",
-    "apps/agency": "apps/agency/tailwind.config.js"
-  },
-  "tailwindCSS.includeLanguages": {
-    "javascript": "javascript",
-    "javascriptreact": "javascriptreact",
-    "typescriptreact": "typescriptreact"
-  }
+  "editor.tabSize": 2,
+  "files.autoSave": "off",
+  "editor.formatOnSave": false,
+  "js/ts.validate.enabled": true,
+  "js/ts.suggestionActions.enabled": true,
+  "eslint.enable": true
 }
