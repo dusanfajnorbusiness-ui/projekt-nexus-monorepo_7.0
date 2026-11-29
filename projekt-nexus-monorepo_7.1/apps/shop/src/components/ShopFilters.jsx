@@ -41,7 +41,7 @@ const renderIcon = (iconName, size = 14, className = "") => {
 const TIER_COLOR_MAP = {
   ALL: "#A1A1AA",
   FREE: "#00f3ff",
-  FREEMIUM: "#00f3ff",
+  FREEMIUM: "#6B7280", // Dymová sivá (Anonymný Hosť)
   PRO: "#39FF14",
   PROMIUM: "#39FF14",
   OMEGA: "#FFD700",

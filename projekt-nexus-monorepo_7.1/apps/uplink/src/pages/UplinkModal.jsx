@@ -549,7 +549,6 @@ export const UplinkModal = ({
         id="nexus-uplink-scroll"
         className="relative z-10 flex flex-col flex-1 h-full w-full overflow-y-auto custom-scrollbar transform-gpu will-change-scroll"
       >
-        {/* ⚡⚡⚡ ZAČIATOK OPRAVY: KOMPAKTNÝ SCROLL CONTAINER & GRID NA 1. POHĽAD ⚡⚡⚡ */}
         <div className="w-full max-w-6xl mx-auto flex flex-col justify-center gap-3 lg:gap-4 px-3 py-3 md:px-6 md:py-4 flex-grow shrink-0">
           <div className="w-full flex flex-col lg:flex-row gap-3 lg:gap-6 items-start">
             {/* 🔵 ĽAVÝ STĹPEC (1. & 2. KVADRANT) */}
@@ -1053,6 +1052,20 @@ export const UplinkModal = ({
             </div>
           </div>
         </div>
+      
+      {/* FOOTER NA SPODKU SCROLLU */}
+      <footer className="w-full relative z-20 mt-16 border-t border-[#a855f7]/20">
+        <GlobalFooter
+          themeColor="#a855f7"
+          activeTab="uplink"
+          userTier={userTier}
+          onNavigate={(route) => {
+            const target = route.startsWith("/") ? route : `/${route}`;
+            if (typeof navigate === "function") navigate(target);
+            else window.location.href = target;
+          }}
+        />
+      </footer>
       </div>
 
       {/* QR SKENER OVERLAY */}
@@ -1088,20 +1101,6 @@ export const UplinkModal = ({
           </div>
         </div>
       )}
-
-      {/* FOOTER NA SPODKU SCROLLU */}
-      <footer className="w-full relative z-20 mt-16 border-t border-[#a855f7]/20">
-        <GlobalFooter
-          themeColor="#a855f7"
-          activeTab="uplink"
-          userTier={userTier}
-          onNavigate={(route) => {
-            const target = route.startsWith("/") ? route : `/${route}`;
-            if (typeof navigate === "function") navigate(target);
-            else window.location.href = target;
-          }}
-        />
-      </footer>
 
       {/* LOKÁLNE ŠTÍTY A NAVIGÁCIA */}
       <GlobalHamburgerMenu

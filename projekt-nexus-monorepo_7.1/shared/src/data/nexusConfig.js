@@ -98,8 +98,8 @@ export const TIER_VALUES = {
  * Prispôsobené pre tmavé (AMOLED / Deep Black) pozadie s vysokým kontrastom.
  */
 export const TIER_COLORS = {
-  QUEST: "#6B7280", // 🌫️ QUEST/HOSŤ: Tlmená dymovo-sivá pre anonymné relácie
-  GUEST: "#6B7280", // 🌫️ GUEST: Dymovo-sivá
+  QUEST: "#6B7280", // Dymová sivá (Anonymný Hosť)
+  GUEST: "#6B7280", // Dymová sivá (Anonymný Hosť)
   BANNED: "#FF0000", // 🚫 BANNED: Čistá systémová červená pre zablokované účty (výstraha)
   FREE: "#00f3ff", // ❄️ FREE: Jasný kybernetický cyan pre základných bezplatných členov
   PRO: "#00FF00", // 🟢 PRO: Ostrá neónová zelená reprezentujúca pokročilého "Pro" používateľa

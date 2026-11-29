@@ -24,16 +24,36 @@ export const NexusKoFiPromo  = ({
   className = "",
   forceShow = false,
 }) => {
-  // 🛡️ Autonómna extrakcia tieru: userTier > userState.tier > "QUEST"
+ // 1. Záchranné načítanie identity priamo z úložiska prehliadača
+  const storedUser = typeof window !== "undefined"
+    ? JSON.parse(localStorage.getItem("nexus_active_identity") || "{}")
+    : {};
+
+  // 2. Defenzívna extrakcia tieru: prop userTier > prop userState > localStorage > QUEST
   const cleanTier = String(
     userTier || 
     userState?.tier || 
     userState?.membership || 
     userState?.role || 
+    storedUser?.tier ||
+    storedUser?.membership ||
     "QUEST"
   ).toUpperCase().trim();
 
-  // 🛡️ 1. OCHRANNÝ FIREWALL: Pre platiacich operátorov (PROMIUM / OMEGA / MASTER) nevzniká vizuálny balast
+  // 3. Exaktný zoznam platených operátorov s nulovou toleranciou reklamy
+  const isPremiumUser = [
+    "PRO", "PROMIUM",
+    "OMEGA", "OMEGAMIUM",
+    "MASTER", "MASTERMIUM",
+    "ARCHITECT", "ADMIN", "MODERATOR"
+  ].includes(cleanTier);
+
+  // Ak je operátor prémiový a nejde o explicitný test (forceShow), okamžite zhasnúť komponent
+  if (!forceShow && isPremiumUser) {
+    return null;
+  }
+
+  // 4. Overenie cez permissionsRegistry (pre FREE a QUEST)
   const isAdEligible = shouldShowAds ? shouldShowAds(cleanTier) : true;
   if (!forceShow && !isAdEligible) {
     return null;

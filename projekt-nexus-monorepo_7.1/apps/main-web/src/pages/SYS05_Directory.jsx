@@ -21,7 +21,7 @@ const SYS05_COLOR = Sys05DataModule.SYS05_COLOR || "#39FF14";
 
 export const TIER_COLOR_MAP = {
   FREE: "#00F3FF",
-  FREEMIUM: "#00F3FF",
+  FREEMIUM: "#6B7280", // Dymová sivá (Anonymný Hosť)
   ZDARMA: "#00F3FF",
   PRO: "#39FF14",
   PROMIUM: "#39FF14",

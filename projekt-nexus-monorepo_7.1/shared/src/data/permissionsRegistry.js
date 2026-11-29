@@ -12,11 +12,11 @@
 export const TIER_COLORS = {
   BANNED: "#FF0000", // 🚫 BANNED: Čistá systémová červená pre zablokované účty
   FREE: "#00f3ff", // ❄️ FREE: Jasný kybernetický cyan pre základných členov
-  QUEST: "#6B7280", // 🌫️ QUEST/HOSŤ: Tlmená dymovo-sivá pre anonymné relácie
-  GUEST: "#6B7280", // 🌫️ GUEST: Dymovo-sivá
-  HOSŤ: "#6B7280", // 🌫️ GUEST: Dymovo-sivá
-  HOST: "#6B7280", // 🌫️ GUEST: Dymovo-sivá
-  FREEMIUM: "#00f3ff", // ❄️ FREEMIUM: Kybernetický cyan
+  QUEST: "#6B7280", // Dymová sivá (Anonymný Hosť)
+  GUEST: "#6B7280", // Dymová sivá (Anonymný Hosť)
+  HOSŤ: "#6B7280", // Dymová sivá (Anonymný Hosť)
+  HOST: "#6B7280", // Dymová sivá (Anonymný Hosť)
+  FREEMIUM: "#6B7280", // Dymová sivá (Anonymný Hosť)
   PRO: "#00FF00", // 🟢 PRO: Ostrá neónová zelená
   PROMIUM: "#00FF00", // 🟢 PROMIUM: Neónová zelená
   OMEGA: "#FFD700", // ☄️ OMEGA: Legendárna zlatá
@@ -681,20 +681,35 @@ export const shouldShowAds = (userOrTier = "FREE") => {
   if (isQuestUser(userOrTier)) return true;
 
   // 2. Extrakcia tieru či už z objektu používateľa alebo priameho reťazca
-  const rawTier = typeof userOrTier === "object"
-    ? String(userOrTier?.tier || userOrTier?.role || "FREE")
+   const rawTier = typeof userOrTier === "object"
+    ? String(userOrTier?.tier || userOrTier?.membership || userOrTier?.role || "FREE")
     : String(userOrTier || "FREE");
 
-  const cleanTier = rawTier.toUpperCase().trim();
-  const rank = TIER_RANKS[cleanTier] ?? 1;
+  let cleanTier = rawTier.toUpperCase().trim();
 
-  // 3. Reklamy vidí LEN Rank 0 (QUEST) a Rank 1 (FREE / FREEMIUM)
-  // Všetky platené hodnosti (PROMIUM rank 2+, OMEGAMIUM rank 3+, MASTER rank 6+) vracajú false
+  // 2. Preklad synoným (PROMIUM -> PRO, OMEGAMIUM -> OMEGA, MASTERMIUM -> MASTER)
+  if (cleanTier === "PROMIUM") cleanTier = "PRO";
+  if (cleanTier === "OMEGAMIUM") cleanTier = "OMEGA";
+  if (cleanTier === "MASTERMIUM") cleanTier = "MASTER";
+
+  // 3. Defenzívna kontrola Questu (až po očistení)
+  if (cleanTier === "QUEST" || (typeof isQuestUser === "function" && isQuestUser(userOrTier))) {
+    return true;
+  }
+
+  // 4. Exaktný zoznam platených hodností, ktoré NIKDY nesmú vidieť reklamu
+  const paidTiers = ["PRO", "OMEGA", "MODERATOR", "ADMIN", "MASTER", "ARCHITECT"];
+  if (paidTiers.includes(cleanTier)) {
+    return false; // Okamžitý Kill-Switch pre reklamy
+  }
+
+  // 5. Overenie cez TIER_RANKS (ak existuje)
+  const rank = (typeof TIER_RANKS !== "undefined" && (TIER_RANKS[cleanTier] ?? TIER_RANKS[rawTier.toUpperCase().trim()])) ?? 1;
   const showAds = rank <= 1;
 
-  // Diagnostická sonda
-  if (typeof window !== "undefined" && window.__NEXUS_DEBUG__) {
-    console.log(`[V20_ADS_GATE] Target: ${cleanTier} | Rank: ${rank} | ShowAds: ${showAds}`);
+  // Diagnostická sonda do konzoly
+  if (typeof window !== "undefined" && (window.__NEXUS_DEBUG__ || true)) {
+    console.log(`[V20_ADS_GATE] Raw: "${rawTier}" -> Clean: "${cleanTier}" | Rank: ${rank} | ShowAds: ${showAds}`);
   }
 
   return showAds;

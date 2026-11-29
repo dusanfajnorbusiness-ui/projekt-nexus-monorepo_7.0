@@ -17,7 +17,7 @@ const DIM_COLOR = "#BF00FF";
 // 🎨 UNIFIKOVANÁ MATRICA TIER FARIEB (V20 KÁNON)
 export const TIER_COLOR_MAP = {
   FREE: "#00F3FF",
-  FREEMIUM: "#00F3FF",
+  FREEMIUM: "#6B7280", // Dymová sivá (Anonymný Hosť)
   ZDARMA: "#00F3FF",
   PRO: "#39FF14",
   PROMIUM: "#39FF14",
