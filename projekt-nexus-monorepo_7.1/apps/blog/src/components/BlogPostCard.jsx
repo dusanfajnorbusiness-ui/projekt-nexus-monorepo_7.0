@@ -29,6 +29,8 @@ import {
 import { parseNexusFormat } from "@shared/utils/nexusParser.js";
 import { SoundFX } from "@shared/utils/SoundEngine.js";
 import { doc, updateDoc } from "firebase/firestore";
+// Google ADS & NexusKofiPromo
+import { ADS } from "@shared/components/ADS.jsx";
 // --- ⚠️ KONIEC: MATRIX IMPORTY ⚠️ ---
 
 // --- 🛠️ START: CANVAS MOCKY PRE NÁHĽAD (ZMAŽ VO SVOJOM LOKÁLNOM PROJEKTE) 🛠️ ---
@@ -703,6 +705,13 @@ export const BlogPostCard = React.memo(
             </div>
           </div>
           <footer className="flex flex-col p-6 sm:px-8 border-t border-white/5 bg-[#000000]/40 gap-5 rounded-b-[2.5rem] mt-auto relative z-20">
+          {/* ======================================================================== */}
+            {/* 📢 ADS SLOT: BANNER (Horizontálny Článkový Dvojblok - Google Ads + Promo)*/}
+            {/* Umiestnenie: Hneď pod obsahom príspevku, nad lištou reakcií              */}
+            {/* ======================================================================== */}
+            <div className="w-full my-1">
+              <ADS slotKey="BANNER" />
+            </div>
             <div className="flex flex-wrap justify-end gap-2.5 w-full">
               {[
                 { id: "like", i: "👍", c: "#39FF14", r: "+0.1", d: "Súhlas" },

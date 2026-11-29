@@ -15,13 +15,21 @@ import MetaTags from "@shared/components/MetaTags.jsx";
 import { getTierColor } from "@shared/data/nexusConfig.js";
 import { NexusDB } from "@shared/services/NexusDB_Core.js";
 import { SoundFX } from "@shared/utils/SoundEngine.js";
+// Google ADS & NexusKofiPromo
+import { ADS } from "@shared/components/ADS.jsx";
 // 🛰️ EXODUS-READY: 11. 5. 2026 | MODUL: ID14-BLOG
-import { Activity, ChevronLeft, ChevronRight, MessageSquare, Terminal, X } from "lucide-react";
+import {
+  Activity,
+  ChevronLeft,
+  ChevronRight,
+  MessageSquare,
+  Terminal,
+  X,
+} from "lucide-react";
 import React, { useEffect, useMemo, useState } from "react";
 import { useThemeSync } from "@shared/hooks/useThemeSync.js";
 
 const CORE_VERSION = "P-BlogPage V12.1-EXODUS";
-
 
 export const RecursiveThread = ({ parentId, engine, userState, level }) => {
   // ⚡ Ak letí Radar (Deep Link), zrušíme limit 5 a otvoríme všetky! Inak ho necháme pre úsporu RAM.
@@ -201,7 +209,7 @@ export default function BlogPage({
   userState,
   getTierColor,
   themeColor,
-  onThemeChange
+  onThemeChange,
 }) {
   const [isSidebarOpen, setSidebarOpen] = useState(false);
   const [activeView, setActiveView] = useState("MAP"); // "MAP" alebo "THREAD"
@@ -253,9 +261,9 @@ export default function BlogPage({
   }, []);
 
   const engine = useBlogEngine(userState);
-  
 
-  const safeGetTierColor = typeof getTierColor === "function" ? getTierColor : () => "#E91E63";
+  const safeGetTierColor =
+    typeof getTierColor === "function" ? getTierColor : () => "#E91E63";
   const activeColor = safeGetTierColor(userState?.tier || "FREE");
 
   // 📡 SYSTÉMOVÝ SIGNÁL PRI ŠTARTE
@@ -648,18 +656,16 @@ export default function BlogPage({
         onThemeChange={onThemeChange}
       />
 
-        <header className="max-w-[1500px] mx-auto px-3 md:px-6 pt-6 pb-2 space-y-4 text-center md:text-left border-b border-white/10">
+      <header className="max-w-[1500px] mx-auto px-3 md:px-6 pt-6 pb-2 space-y-4 text-center md:text-left border-b border-white/10">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-3 max-w-3xl">
-            <div 
-              className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest border bg-[#E91E63]/10 text-[#E91E63] border-[#E91E63]/40"
-            >
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest border bg-[#E91E63]/10 text-[#E91E63] border-[#E91E63]/40">
               <span className="w-2 h-2 rounded-full bg-[#E91E63] animate-ping" />
               NEXUS BLOG // OPEN COMMUNICATION NETWORK
             </div>
             <h1 className="text-3xl md:text-5xl font-black uppercase tracking-tight text-white leading-none">
               DEFRAGMENTÁCIA{" "}
-              <span 
+              <span
                 className="text-[#E91E63]"
                 style={{ filter: "drop-shadow(0 0 15px rgba(233,30,99,0.5))" }}
               >
@@ -668,9 +674,20 @@ export default function BlogPage({
               & IT KOMUNITA
             </h1>
             <p className="text-sm text-zinc-400 font-sans leading-relaxed">
-              Verejná komunikačná sieť a diskusné fórum Projektu Nexus. Žiadny toxický šum sociálnych sietí – len IT komunita, sebarozvoj, produktivita a čistá prežitá pravda V20.
+              Verejná komunikačná sieť a diskusné fórum Projektu Nexus. Žiadny
+              toxický šum sociálnych sietí – len IT komunita, sebarozvoj,
+              produktivita a čistá prežitá pravda V20.
             </p>
           </div>
+        </div>
+
+        {/* ======================================================================== */}
+        {/* 📢 ADS SLOT 1: BANNER (Horizontálny Upsell Nadradeného Tieru)            */}
+        {/* Umiestnenie: Pod Headerom / Hero sekciou, alebo tesne pod hlavným textom  */}
+        {/* Konverzný cieľ: Predaj TIER členstva (PROMIUM 49 € / OMEGA 490 €)         */}
+        {/* ======================================================================== */}
+        <div className="w-full my-8">
+          <ADS slotKey="BANNER" />
         </div>
       </header>
 
@@ -842,7 +859,15 @@ export default function BlogPage({
               </div>
             )}
           </div>
+        {/* 📢 ADS SLOT 3: STICKY (Spodná Kotva / Pre-Footer Terminal)                */}
+        {/* Umiestnenie: Na samom spodku stránky, tesne nad globálnou pätou (Footer)  */}
+        {/* Konverzný cieľ: B2B/B2P Konverzia – 18 IT Služieb Agentúry Nexus Agency   */}
+        {/* ======================================================================== */}
+        <div className="w-full mt-0 mb-0">
+          <ADS slotKey="STICKY" />
         </div>
+        </div>
+
 
         {/* PRAVÝ SEKTOR: Community Panel (Fixovaný Desktop Sidebar) */}
         <div className="hidden lg:block relative z-10">

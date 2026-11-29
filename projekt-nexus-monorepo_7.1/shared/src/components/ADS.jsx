@@ -48,43 +48,63 @@ export const ADS = ({
   }, [slotKey, config.category]);
 
   // Detekcia testovacích slotov pred schválením AdSense (prevencia HTTP 400)
-  const isPendingApproval = 
+    const isPendingApproval = 
     !config.googleSlot || 
     config.googleSlot === "1234567890" || 
     config.googleSlot === "0987654321" ||
     config.googleSlot === "1122334455";
 
-  // ⚡ 2. ROZHODNUTIE O ZOBRAZENÍ (HYBRID 50/50 ALEBO FALLBACK):
-  // Promo sa zobrazí ak:
-  // - Je párny ťah (isPromoTurn === true)
-  // - Je nastavené forcePromo alebo adMode === "PROMO_ONLY"
-  // - AdSense zlyhal v sieti (adSenseFailed === true)
-  // - Doména je v stave schvaľovania (isPendingApproval === true)
-  const shouldRenderPromo = 
-    forcePromo || 
-    adMode === "PROMO_ONLY" || 
-    adSenseFailed || 
-    isPendingApproval || 
-    (adMode === "AUTO" && isPromoTurn);
+// ⚡⚡⚡ ZAČIATOK OPRAVA: TELEMETRIA, KLIKY A DOUBLE-STACK DVOJICA ⚡⚡⚡
+  // 📊 1. POMOCNÉ POČÍTADLO STATISTÍK (LocalStorage + Telemetria)
+  const trackAdEvent = (type, details = {}) => {
+    try {
+      const storageKey = "nexus_ads_telemetry_v20";
+      const currentStats = JSON.parse(localStorage.getItem(storageKey) || "{}");
+      const slotStats = currentStats[slotKey] || { impressions: 0, promoClicks: 0, googleClicks: 0 };
 
-  if (shouldRenderPromo) {
-    const promoVariant = (slotKey === "SHOP" || slotKey === "GRID" || slotKey === "hubGridBreaker") 
-      ? "gridBreaker" 
-      : "leaderboard";
+      if (type === "IMPRESSION") slotStats.impressions += 1;
+      if (type === "PROMO_CLICK") slotStats.promoClicks += 1;
+      if (type === "GOOGLE_CLICK") slotStats.googleClicks += 1;
 
-    return (
-      <NexusKoFiPromo
-        variant={promoVariant}
-        userState={userState}
-        userTier={resolvedTier}
-        promoData={activePromo}
-      />
-    );
+      currentStats[slotKey] = slotStats;
+      localStorage.setItem(storageKey, JSON.stringify(currentStats));
+
+      if (typeof window !== "undefined" && window.__NEXUS_TELEMETRY__) {
+        window.__NEXUS_TELEMETRY__(type, { slotKey, userTier: resolvedTier, ...details, timestamp: Date.now() });
+      }
+    } catch (e) {
+      console.warn("[V20_TELEMETRY] Failed to write telemetry", e);
+    }
+  };
+
+  // Konzolová diagnostická sonda pre Architekta (F12 -> window.__NEXUS_ADS_STATS__())
+  if (typeof window !== "undefined") {
+    window.__NEXUS_ADS_STATS__ = () => {
+      console.table(JSON.parse(localStorage.getItem("nexus_ads_telemetry_v20") || "{}"));
+    };
   }
 
-  // 2. Inicializácia Google AdSense push po načítaní do DOM
+  // 📡 2. MERANIE ZOBRAZENÍ (IMPRESSION TRACKER)
   useEffect(() => {
-    if (!forcePromo) {
+    trackAdEvent("IMPRESSION", { mode: adMode });
+  }, [slotKey, resolvedTier]);
+
+  // 🖱️ 3. RADAR NA GOOGLE ADS KLIKNUTIA (Iframe Blur Detector)
+  const [isOverGoogleAd, setIsOverGoogleAd] = useState(false);
+  useEffect(() => {
+    const handleWindowBlur = () => {
+      if (isOverGoogleAd) {
+        trackAdEvent("GOOGLE_CLICK", { vendor: "ADSENSE" });
+        console.log(`%c[ADS_RADAR] Google Ad Click detegovaný v slote: ${slotKey}`, "color: #00FFFF; font-weight: bold;");
+      }
+    };
+    window.addEventListener("blur", handleWindowBlur);
+    return () => window.removeEventListener("blur", handleWindowBlur);
+  }, [isOverGoogleAd, slotKey]);
+
+  // 🚀 4. INICIALIZÁCIA GOOGLE ADSENSE
+  useEffect(() => {
+    if (!forcePromo && !isPendingApproval && !adSenseFailed) {
       try {
         if (typeof window !== "undefined" && window.adsbygoogle) {
           (window.adsbygoogle = window.adsbygoogle || []).push({});
@@ -94,57 +114,62 @@ export const ADS = ({
         setAdSenseFailed(true);
       }
     }
-  }, [forcePromo]);
+  }, [forcePromo, isPendingApproval, adSenseFailed]);
 
-  // 📡 Telemetria: Záznam o zobrazení reklamného slotu
-  useEffect(() => {
-    if (shouldShowAds(resolvedTier)) {
-      try {
-        if (typeof window !== "undefined" && window.__NEXUS_TELEMETRY__) {
-          window.__NEXUS_TELEMETRY__("AD_IMPRESSION", { slotKey, userTier: resolvedTier, timestamp: Date.now() });
-        }
-      } catch (err) {
-        console.warn("[V20_TELEMETRY] Telemetry standby fallback", err);
-      }
-    }
-  }, [slotKey, resolvedTier]);
+  // 🎨 URČENIE VARIANTU PROMA
+  const promoVariant = (slotKey === "SHOP" || slotKey === "GRID" || slotKey === "hubGridBreaker") 
+    ? "gridBreaker" 
+    : "leaderboard";
 
-  // ⚡ 1. HYBRIDNÉ RIEŠENIE: Fallback na NexusKoFiPromo
-  if (forcePromo || adSenseFailed) {
-    return (
-      <NexusKoFiPromo
-        variant={slotKey === "hubGridBreaker" ? "gridBreaker" : "leaderboard"}
-        userState={userState}
-        userTier={resolvedTier}
-      />
-    );
-  }
-
-  // ⚡ 2. GOOGLE ADSENSE BLOK (Pevná výška min-h-[90px] proti CLS posunu)
+  // ⚡⚡⚡ 5. DOUBLE-STACK RENDERER: DVOJICA PRIAMO POD SEBOU ⚡⚡⚡
   return (
-    <div 
-      id={config.slotId}
-      className="w-full my-4 flex flex-col items-center justify-center bg-zinc-950 border border-zinc-800/80 min-h-[90px] overflow-hidden"
-    >
-      <div className="w-full px-2 py-0.5 bg-zinc-900/40 text-[9px] font-mono text-zinc-600 flex justify-between">
-        <span>SPONZOROVANÝ ODKAZ // GOOGLE ADS</span>
-        <a 
-          href="https://ko-fi.com/cybertech_architect/tiers" 
-          target="_blank" 
-          rel="noopener noreferrer" 
-          className="text-cyan-500 hover:underline"
+    <div className="w-full flex flex-col gap-3 my-4 animate-in fade-in duration-500">
+      
+      {/* 🟢 VRCH DVOJICE: GOOGLE ADSENSE (ALEBO ZÁLOŽNÝ AUDIT SHIELD) */}
+      {!forcePromo && adMode !== "PROMO_ONLY" && !adSenseFailed && !isPendingApproval ? (
+        <div 
+          id={config.slotId}
+          onMouseEnter={() => setIsOverGoogleAd(true)}
+          onMouseLeave={() => setIsOverGoogleAd(false)}
+          className="w-full flex flex-col items-center justify-center bg-zinc-950 border border-zinc-800/80 min-h-[90px] overflow-hidden rounded-xl shadow-lg"
         >
-          Vypnúť reklamy (PROMIUM)
-        </a>
-      </div>
-      <ins
-        className="adsbygoogle"
-        style={{ display: "block", width: "100%", minHeight: "90px" }}
-        data-ad-client={config.googleClient}
-        data-ad-slot={config.googleSlot}
-        data-ad-format="auto"
-        data-full-width-responsive="true"
-      />
+          <div className="w-full px-3 py-1 bg-zinc-900/60 text-[9px] font-mono text-zinc-500 flex justify-between items-center border-b border-zinc-800/50">
+            <span className="tracking-widest uppercase">SPONZOROVANÝ ODKAZ // GOOGLE ADSENSE</span>
+            <a 
+              href="https://ko-fi.com/cybertech_architect/tiers" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="text-cyan-400 hover:text-cyan-300 hover:underline"
+            >
+              Vypnúť reklamy (PROMIUM)
+            </a>
+          </div>
+          <ins
+            className="adsbygoogle"
+            style={{ display: "block", width: "100%", minHeight: "90px" }}
+            data-ad-client={config.googleClient}
+            data-ad-slot={config.googleSlot}
+            data-ad-format="auto"
+            data-full-width-responsive="true"
+          />
+        </div>
+      ) : null}
+
+      {/* 👑 SPODOK DVOJICE: NEXUS KO-FI PROMO S MERANÍM KLIKNUTÍ */}
+      {adMode !== "GOOGLE_ONLY" && (
+        <div 
+          onClick={() => trackAdEvent("PROMO_CLICK", { campaign: activePromo?.title || "NEXUS_INTERNAL" })}
+          className="w-full cursor-pointer transition-transform hover:scale-[1.005]"
+        >
+          <NexusKoFiPromo
+            variant={promoVariant}
+            userState={userState}
+            userTier={resolvedTier}
+            promoData={activePromo}
+          />
+        </div>
+      )}
+
     </div>
   );
 };

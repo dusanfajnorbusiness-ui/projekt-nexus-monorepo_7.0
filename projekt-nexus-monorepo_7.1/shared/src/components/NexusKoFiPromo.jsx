@@ -147,50 +147,53 @@ export const NexusKoFiPromo  = ({
   return (
     <aside
       aria-label="Systémové oznámenie o obmedzení bezplatnej relácie"
-      className={`w-full my-6 bg-gradient-to-r from-zinc-950 via-black to-zinc-950 border border-zinc-800 rounded-3xl p-6 md:p-8 relative overflow-hidden backdrop-blur-xl shadow-2xl transition-all duration-500 hover:border-zinc-700 ${className}`}
+      className={`w-full my-4 bg-gradient-to-br from-zinc-950 via-black to-zinc-900 border border-zinc-800/90 rounded-2xl p-4 sm:p-5 relative overflow-hidden backdrop-blur-xl shadow-2xl transition-all duration-300 hover:border-zinc-700 group ${className}`}
       style={{ borderLeft: `4px solid ${accent}` }}
     >
-      {/* Vodoznak ikony v pozadí */}
-      <div className="absolute -right-8 -bottom-8 opacity-5 pointer-events-none">
-        <Crown size={220} style={{ color: accent }} />
+      {/* Vodoznak ikony v pozadí - orezaný a zmenšený, aby nerozhadzoval layout */}
+      <div className="absolute -right-4 -bottom-4 opacity-5 pointer-events-none group-hover:opacity-10 transition-opacity">
+        <Crown size={110} style={{ color: accent }} />
       </div>
 
-      <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-        <div className="flex-1 min-w-0">
-          <div className="flex flex-wrap items-center gap-2 mb-2">
-            <div 
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-[9px] font-mono font-black uppercase tracking-widest border"
-              style={{ color: accent, backgroundColor: `${accent}15`, borderColor: `${accent}30` }}
-            >
-              <ShieldAlert size={12} />
-              <span>{promoTag}</span>
-            </div>
-            <div className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest">
-              TIER LIMIT: RANK {cleanTier === "QUEST" ? "0" : "1"}
-            </div>
+      <div className="relative z-10 flex flex-col gap-3">
+        {/* HORNÁ LIŠTA: ŠTÍTOK + TIER */}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800/60 pb-2.5">
+          <div 
+            className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[8px] font-mono font-black uppercase tracking-widest border"
+            style={{ color: accent, backgroundColor: `${accent}15`, borderColor: `${accent}30` }}
+          >
+            <ShieldAlert size={11} />
+            <span className="truncate max-w-[140px]">{promoTag}</span>
           </div>
+          <div className="text-[8px] font-mono text-zinc-500 uppercase tracking-widest shrink-0">
+            TIER: {cleanTier === "QUEST" ? "FREE" : cleanTier}
+          </div>
+        </div>
 
-          <h3 className="text-lg md:text-xl font-black font-mono text-white tracking-wide uppercase italic">
+        {/* STREDNÝ BLOK: TITULOK A POPIS */}
+        <div className="min-w-0">
+          <h3 className="text-sm font-black font-mono text-white tracking-wide uppercase line-clamp-2 leading-snug">
             {promoTitle}
           </h3>
 
-          <p className="text-xs font-mono text-zinc-400 mt-2 max-w-3xl leading-relaxed">
+          <p className="text-[11px] font-mono text-zinc-400 mt-1.5 leading-relaxed line-clamp-3">
             {promoDesc}
           </p>
         </div>
 
-        <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-3 w-full lg:w-auto shrink-0">
+        {/* SPODNÁ LIŠTA: AKČNÉ TLAČIDLO NA PLNOU ŠÍRKU S NEÓNOM */}
+        <div className="pt-1 w-full">
           <a
             href={targetUrl}
             target="_blank"
             rel="noopener noreferrer"
             onClick={handleCtaClick}
             onMouseEnter={handleCtaHover}
-            className="px-6 py-3 rounded-xl text-black font-mono font-black text-xs uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-2 hover:opacity-95 hover:shadow-xl"
+            className="w-full py-2.5 px-4 rounded-xl text-black font-mono font-black text-[11px] uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-2 hover:opacity-95 hover:shadow-lg active:scale-[0.98]"
             style={{ backgroundColor: accent }}
           >
-            <Sparkles size={14} />
-            <span>{promoBtn}</span>
+            <Sparkles size={13} className="shrink-0" />
+            <span className="truncate">{promoBtn}</span>
           </a>
         </div>
       </div>
@@ -198,4 +201,4 @@ export const NexusKoFiPromo  = ({
   );
 };
 
-export default NexusKoFiPromo ;
+export default NexusKoFiPromo;

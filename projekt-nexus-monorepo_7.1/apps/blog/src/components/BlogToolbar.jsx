@@ -439,6 +439,7 @@ export const BlogToolbar = ({
       className="flex flex-col gap-0 mt-6 bg-[#0a0a0a] border border-[#222] rounded-[2rem] p-4 md:p-5 shadow-[0_15px_40px_rgba(0,0,0,0.6)] relative group/toolbar transition-all z-50"
       style={{ borderLeft: `4px solid ${tColor}` }}
     >
+      
       <div className="absolute inset-0 pointer-events-none opacity-[0.10] group-hover/toolbar:opacity-[0.20] transition-opacity duration-1000 overflow-hidden rounded-[2rem]">
         <div
           className="absolute inset-0"

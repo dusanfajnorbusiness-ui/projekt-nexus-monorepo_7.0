@@ -46,6 +46,8 @@ import { checkPermission } from "@shared/data/permissionsRegistry.js";
 import { SoundFX } from "@shared/utils/SoundEngine.js";
 import { parseNexusFormat } from "@shared/utils/nexusParser.js";
 import { NexusDB } from "@shared/services/NexusDB_Core.js";
+// Google ADS & NexusKofiPromo
+import { ADS } from "@shared/components/ADS.jsx";
 
 const CORE_VERSION = "BC-BlogComposer V9.5-FULL-ARCHITECT";
 
@@ -896,6 +898,7 @@ export const BlogComposer = ({ engine, userState, bridgePayload }) => {
   const displayCategoryName = catEntry ? catEntry[1].name : category;
 
   return (
+    <>
     <div
       id="nexus-blog-composer"
       className={`bg-[#0a0a0a] border border-[#222] relative group shadow-[0_10px_30px_rgba(0,0,0,0.5)] rounded-[2rem] transition-all duration-500 ease-in-out z-20 flex flex-col ${isZenMode ? "fixed inset-4 z-[99999]" : ""}`}
@@ -1261,7 +1264,19 @@ export const BlogComposer = ({ engine, userState, bridgePayload }) => {
           </button>
         </EditorTooltip>
       </div>
+
+      
     </div>
+
+      {/* ======================================================================== */}
+      {/* 📢 ADS SLOT 2: GRID (In-Feed Natívna Karta v Mriežke Sektorov)            */}
+      {/* Umiestnenie: Vnútri `.map(...)` zoznamu kariet, napr. po každom 6. uzle    */}
+      {/* Konverzný cieľ: Okamžitý nákup OC Kreditov (500 OC až 16 500 OC)         */}
+      {/* ======================================================================== */}
+      <div className="col-span-full my-0 w-full">
+        <ADS slotKey="GRID" />
+      </div>
+      </>
   );
 };
 

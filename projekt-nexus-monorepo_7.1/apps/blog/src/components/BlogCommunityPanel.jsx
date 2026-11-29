@@ -2,6 +2,7 @@ import React, { useMemo } from "react";
 import { Activity, Layers, Hash, Globe, Box, Cpu } from "lucide-react";
 import { DIMENSION_DESCRIPTIONS } from "@main-web/data/DimensionDescriptions.js";
 import { SoundFX } from "@shared/utils/SoundEngine.js";
+import { ADS } from "@shared/components/ADS.jsx";
 
 export const BlogCommunityPanel = ({ engine, setActiveView }) => {
   const activeColor = "#E91E63";
@@ -285,6 +286,14 @@ export const BlogCommunityPanel = ({ engine, setActiveView }) => {
             </>
           )}
         </div>
+      </div>
+
+      {/* ======================================================================== */}
+      {/* 📢 ADS SLOT: GRID (Globálny Sticky Bočný Panel - Google Ads + Promo)     */}
+      {/* Umiestnenie: Pod katalógom kategórií, fixné scrollovanie na desktope      */}
+      {/* ======================================================================== */}
+      <div className="w-full sticky top-24 z-20 animate-in fade-in duration-500">
+        <ADS slotKey="GRID" />
       </div>
       <style>{`.custom-scrollbar::-webkit-scrollbar { width: 4px; } .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(233, 30, 99, 0.3); border-radius: 10px; }`}</style>
     </aside>

@@ -23,6 +23,8 @@ import { DIMENSION_DESCRIPTIONS } from "@main-web/data/DimensionDescriptions.js"
 import { SoundFX } from "@shared/utils/SoundEngine.js";
 import BlogPostCard from "@blog/components/BlogPostCard.jsx";
 import { RecursiveThread } from "@blog/pages/BlogPage.jsx";
+// Google ADS & NexusKofiPromo
+import { ADS } from "@shared/components/ADS.jsx";
 
 const CATEGORY_COLORS = {
   system: "#FF003C",
@@ -327,6 +329,15 @@ export const BlogTopicMap = ({ engine, setActiveView, userState }) => {
             <option value={50}>50 Tém</option>
           </select>
         </div>
+      </div>
+
+      {/* ======================================================================== */}
+      {/* 📢 ADS SLOT 3: STICKY (Spodná Kotva / Pre-Footer Terminal)                */}
+      {/* Umiestnenie: Na samom spodku stránky, tesne nad globálnou pätou (Footer)  */}
+      {/* Konverzný cieľ: B2B/B2P Konverzia – 18 IT Služieb Agentúry Nexus Agency   */}
+      {/* ======================================================================== */}
+      <div className="w-full mt-0 mb-8">
+        <ADS slotKey="STICKY" />
       </div>
 
       {/* 🟢 MRIEŽKA KARIET (GRID) */}
