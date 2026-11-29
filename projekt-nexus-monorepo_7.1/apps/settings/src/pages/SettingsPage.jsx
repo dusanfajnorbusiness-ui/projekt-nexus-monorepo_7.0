@@ -3,23 +3,110 @@ import { GlobalProfil } from "@shared/components/GlobalProfil.jsx";
 // ⚡ EXODUS FIX: Zmazané všetky importy 'firebase/firestore' !
 
 import { getTierColor } from "@shared/data/nexusConfig.js";
-import { checkPermission, PERMISSIONS_MATRIX } from "@shared/data/permissionsRegistry.js";
+import {
+  checkPermission,
+  PERMISSIONS_MATRIX,
+} from "@shared/data/permissionsRegistry.js";
 import { NexusDB } from "@shared/services/NexusDB_Core.js";
 import { supabase } from "@shared/services/NexusDB_Supabase.js";
 import { SoundFX } from "@shared/utils/SoundEngine.js";
 import GlobalShopHistory from "@shop/components/GlobalShopHistory.jsx";
+// Google ADS & NexusKofiPromo
+import { ADS } from "@shared/components/ADS.jsx";
 // ============================================================================
 // ⚠️ OSTRÉ LOKÁLNE IMPORTY (VO SVOJOM VS CODE ODKOMENTUJ ORIGINÁLY) ⚠️
 // ============================================================================
 // ❌ ODSTRÁNENÉ: import { EmailAuthProvider, getAuth, onAuthStateChanged, reauthenticateWithCredential, updatePassword } from "firebase/auth";
-import { Activity, AlertTriangle, AlignCenter, AlignJustify, AlignLeft, AlignRight, ArrowDownCircle, ArrowUpCircle, AtSign, Ban, Bell, Bold, Calendar, CheckCircle2, Chrome, Clock, Code, CornerDownLeft, Crown, Database, Download, Eraser, Eye, EyeOff, Facebook, FileText, Film, Gamepad2, Github, Globe, Heading, Heart, HeartPulse, Image as ImageIcon, Info, Instagram, Italic, Key, Link, Linkedin, List, ListOrdered, Lock, LogIn, Mail, Maximize2, Menu, MessageCircle, Minimize2, Music, Music2, Palette, Phone, PlusCircle, QrCode, Quote, Save, Send, Settings, Share2, Shield, ShieldAlert, ShieldCheck, Smartphone, Star, Strikethrough, Table, Terminal, Trash2, Twitch, Twitter, Type, Underline, User, Users, Wallet, X, Youtube } from "lucide-react";
+import {
+  Activity,
+  AlertTriangle,
+  AlignCenter,
+  AlignJustify,
+  AlignLeft,
+  AlignRight,
+  ArrowDownCircle,
+  ArrowUpCircle,
+  AtSign,
+  Ban,
+  Bell,
+  Bold,
+  Calendar,
+  CheckCircle2,
+  Chrome,
+  Clock,
+  Code,
+  CornerDownLeft,
+  Crown,
+  Database,
+  Download,
+  Eraser,
+  Eye,
+  EyeOff,
+  Facebook,
+  FileText,
+  Film,
+  Gamepad2,
+  Github,
+  Globe,
+  Heading,
+  Heart,
+  HeartPulse,
+  Image as ImageIcon,
+  Info,
+  Instagram,
+  Italic,
+  Key,
+  Link,
+  Linkedin,
+  List,
+  ListOrdered,
+  Lock,
+  LogIn,
+  Mail,
+  Maximize2,
+  Menu,
+  MessageCircle,
+  Minimize2,
+  Music,
+  Music2,
+  Palette,
+  Phone,
+  PlusCircle,
+  QrCode,
+  Quote,
+  Save,
+  Send,
+  Settings,
+  Share2,
+  Shield,
+  ShieldAlert,
+  ShieldCheck,
+  Smartphone,
+  Star,
+  Strikethrough,
+  Table,
+  Terminal,
+  Trash2,
+  Twitch,
+  Twitter,
+  Type,
+  Underline,
+  User,
+  Users,
+  Wallet,
+  X,
+  Youtube,
+} from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 // Defenzívny mock pre prípad, že staré funkcie ešte niekde v súbore visia
 const getAuth = () => null;
 const onAuthStateChanged = () => () => {};
-const updatePassword = async () => ({ success: false, message: "Use Supabase Auth" });
+const updatePassword = async () => ({
+  success: false,
+  message: "Use Supabase Auth",
+});
 const reauthenticateWithCredential = async () => ({ success: false });
 const EmailAuthProvider = { credential: () => ({}) };
 
@@ -143,7 +230,7 @@ export default function SettingsPage({
   setThemeColor,
   onThemeChange,
 }) {
-   const userTier =
+  const userTier =
     userState?.isGuest || userState?.tier === "QUEST" || !userState?.email
       ? "QUEST"
       : userState?.tier || "FREE";
@@ -1083,7 +1170,6 @@ export default function SettingsPage({
         onThemeChange={onThemeChange}
       />
 
-
       {/* 🚀 HLAVIČKA NASTAVENÍ (1:1 OPERATORS UI SHAPE & LAYOUT) */}
       <header className="mb-8 md:mb-12 border-b border-white/10 pb-6 md:pb-8 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 relative z-10 w-full">
         {/* ĽAVÁ STRANA: POPIS UZLA A TITUL */}
@@ -1117,7 +1203,9 @@ export default function SettingsPage({
           </h1>
 
           <p className="text-sm text-zinc-400 font-sans leading-relaxed">
-            Profil Operátora & Systémové Práva OS Genesis. Konfigurácia systémových nastavení, Auth Matrix preverovanie a synchronizácia dát v reálnom čase.
+            Profil Operátora & Systémové Práva OS Genesis. Konfigurácia
+            systémových nastavení, Auth Matrix preverovanie a synchronizácia dát
+            v reálnom čase.
           </p>
         </div>
 
@@ -1157,6 +1245,15 @@ export default function SettingsPage({
           </button>
         </div>
       </header>
+
+      {/* ======================================================================== */}
+      {/* 📢 ADS SLOT 1: BANNER (Horizontálny Upsell Nadradeného Tieru)            */}
+      {/* Umiestnenie: Pod Headerom / Hero sekciou, alebo tesne pod hlavným textom  */}
+      {/* Konverzný cieľ: Predaj TIER členstva (PROMIUM 49 € / OMEGA 490 €)         */}
+      {/* ======================================================================== */}
+      <div className="w-full my-8">
+        <ADS slotKey="BANNER" />
+      </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 w-full relative mb-16">
         {/* ⚡ OPRAVA 1: Zmazaná podmienka isSidebarOpen. 
@@ -1204,6 +1301,17 @@ export default function SettingsPage({
               ))}
             </div>
           </div>
+
+                                  
+      
+        {/* ======================================================================== */}
+        {/* 📢 ADS SLOT: GRID (Globálny Sticky Bočný Panel - Google Ads + Promo)     */}
+        {/* Umiestnenie: Pod katalógom kategórií, fixné scrollovanie na desktope      */}
+        {/* ======================================================================== */}
+        <div className="w-full sticky top-24 z-20 animate-in fade-in duration-500">
+          <ADS slotKey="GRID" />
+        </div>
+        <style>{`.custom-scrollbar::-webkit-scrollbar { width: 4px; } .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(233, 30, 99, 0.3); border-radius: 10px; }`}</style>
         </div>
 
         <div className="lg:col-span-9 w-full min-w-0">
@@ -2841,6 +2949,15 @@ export default function SettingsPage({
                 </div>
               )}
             </div>
+          </div>
+
+          {/* ======================================================================== */}
+          {/* 📢 ADS SLOT 3: STICKY (Spodná Kotva / Pre-Footer Terminal)                */}
+          {/* Umiestnenie: Na samom spodku stránky, tesne nad globálnou pätou (Footer)  */}
+          {/* Konverzný cieľ: B2B/B2P Konverzia – 18 IT Služieb Agentúry Nexus Agency   */}
+          {/* ======================================================================== */}
+          <div className="w-full mt-16 mb-8">
+            <ADS slotKey="STICKY" />
           </div>
         </div>
       </div>

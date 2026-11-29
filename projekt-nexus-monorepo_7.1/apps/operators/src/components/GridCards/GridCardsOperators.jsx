@@ -78,21 +78,30 @@ export const GridCardsOperators = ({
   };
 
   // ==========================================
-  // ⚡ LIST VIEW REŽIM
+  // ⚡ LIST VIEW REŽIM (GRID 3 - PODROBNÝ ZOZNAM)
   // ==========================================
   if (viewMode === "list") {
+    const listColor = isBanned 
+      ? "#ef4444" 
+      : (isQuestGuest ? "#6B7280" : (semanticColor || tColor || "#00FFFF"));
+
+    const listBadgeColor = isBanned 
+      ? "#ef4444" 
+      : (isQuestGuest ? "#6B7280" : (tColor || "#00FFFF"));
+
     return (
       <div
-      className={`bg-[#0a0a0a] border ${isBanned ? "border-red-500/30" : "border-white/5"} rounded-[2rem] p-6 relative flex flex-col transition-all overflow-visible hover:z-30 group`}
-      style={{
-        borderTop: `2px solid ${effectiveColor}`,
-      }}
-    >
+        className={`bg-[#0a0a0a] border ${isBanned ? "border-red-500/30" : "border-white/5"} rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 transition-all w-full relative group hover:z-30 hover:border-white/20`}
+        style={{
+          borderLeft: `4px solid ${listColor}`,
+        }}
+      >
+        {/* ĽAVÁ ČASŤ: Avatar + Identita */}
         <div className="flex items-center gap-4 flex-1 min-w-0 w-full relative z-10">
           <div className="relative shrink-0 group/tooltip hover:z-50">
             <div
               className={`w-10 h-10 rounded-full overflow-hidden border-2 flex items-center justify-center bg-black ${isBanned ? "border-red-500" : ""}`}
-              style={!isBanned ? { borderColor: semanticColor } : {}}
+              style={!isBanned ? { borderColor: listColor } : {}}
             >
               {op.avatar ? (
                 <img
@@ -107,12 +116,12 @@ export const GridCardsOperators = ({
             {!isBanned && (
               <div
                 className={`absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full border-[2px] border-[#0a0a0a] ${presence.ping ? "animate-pulse" : ""}`}
-                style={{ backgroundColor: presence.color }}
+                style={{ backgroundColor: isQuestGuest ? "#6B7280" : presence.color }}
               />
             )}
             <TooltipHover
               text={`Identita Avatara.\nStatus Siete: ${presence.label}`}
-              dimColor={semanticColor}
+              dimColor={isQuestGuest ? "#6B7280" : presence.color}
               position="top"
               align="left"
             />
@@ -120,183 +129,102 @@ export const GridCardsOperators = ({
 
           <div className="min-w-0 text-left">
             <h3
-              className={`text-sm font-black uppercase tracking-widest truncate flex items-center gap-2 ${isBanned ? "text-red-500 line-through opacity-70" : "text-white"}`}
-              style={!isBanned ? { color: semanticColor } : {}}
+              className={`text-sm font-black uppercase tracking-widest truncate ${isBanned ? "text-red-500 line-through opacity-70" : "text-white"}`}
+              style={!isBanned ? { color: listColor } : {}}
             >
               {opName}
-              {(op.tier === "ARCHITECT" || op.tier === "MASTER") && (
-                <div className="relative group/tooltip hover:z-50">
-                  <Crown size={14} style={{ color: tColor }} />
-                  <TooltipHover
-                    text="Elitná Entita Siete"
-                    dimColor={tColor}
-                    position="top"
-                    align="center"
-                  />
-                </div>
-              )}
             </h3>
-            <p className="text-[9px] text-white/40 font-mono truncate">
-              {op.email || op.id}
-            </p>
+            <p className="text-[9px] text-white/40 font-mono truncate">{op.email || op.id}</p>
             <p className="text-[9px] font-mono truncate mt-0.5">
-              {isQuestGuest ||
-              String(op.email || op.id || "")
-                .toLowerCase()
-                .startsWith("quest") ? (
+              {isQuestGuest || String(op.email || op.id || "").toLowerCase().startsWith("quest") ? (
                 <span className="text-amber-400/80 font-bold">
-                  ⚠️ Neregistrovaný (Vstup:{" "}
-                  {op.lastActive?.seconds
-                    ? new Date(op.lastActive.seconds * 1000).toLocaleDateString(
-                        "sk-SK",
-                      )
-                    : op.last_active
-                      ? new Date(op.last_active).toLocaleDateString("sk-SK")
-                      : "Dnes"}
-                  )
+                  ⚠️ Neregistrovaný (Vstup: {op.lastActive?.seconds ? new Date(op.lastActive.seconds * 1000).toLocaleDateString("sk-SK") : "Dnes"})
                 </span>
               ) : (
                 <span className="text-cyan-400/80">
-                  🗓️ Registrácia:{" "}
-                  {op.createdAt?.seconds
-                    ? new Date(op.createdAt.seconds * 1000).toLocaleDateString(
-                        "sk-SK",
-                      )
-                    : op.created_at
-                      ? new Date(op.created_at).toLocaleDateString("sk-SK")
-                      : "Pôvodný Operátor"}
+                  🗓️ Registrácia: {op.createdAt?.seconds ? new Date(op.createdAt.seconds * 1000).toLocaleDateString("sk-SK") : "Pôvodný Operátor"}
                 </span>
               )}
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-4 sm:gap-6 w-full sm:w-auto shrink-0 justify-between sm:justify-end relative z-10">
-          {/* 1x1 Feed Odznak pre prémiové tiery */}
-          {tierFeedImg && !isBanned && (
-            <div className="relative group/tooltip hover:z-50 shrink-0">
-              <img
-                src={tierFeedImg}
-                alt={op.tier}
-                className="w-7 h-7 rounded-lg border border-white/20 object-cover shadow-[0_0_10px_rgba(255,255,255,0.1)]"
-              />
-              <TooltipHover
-                text={`Oficiálny ${op.tier} Feed Odznak`}
-                dimColor={tColor}
-                position="top"
-                align="center"
-              />
-            </div>
-          )}
-
+        {/* PRAVÁ ČASŤ: Odznak, Tachometer, Dossier & Admin Akcie */}
+        <div className="flex items-center gap-3 sm:gap-4 w-full sm:w-auto shrink-0 justify-between sm:justify-end relative z-10">
           {!isBanned && <OperatorTrophies op={op} />}
+          
           {!isBanned && (
-            <OperatorTachometer
-              activeMinutes={activeMins}
-              tierColor={semanticColor}
-            />
+            <OperatorTachometer activeMinutes={activeMins} tierColor={listColor} />
           )}
 
+          {/* Tier Badge */}
           <div className="relative group/tooltip hover:z-50">
             <span
-              className={`inline-block text-[9px] font-black uppercase tracking-[3px] px-3 py-1.5 rounded border text-center min-w-[100px] ${isBanned ? "text-red-500 border-red-500/50 bg-red-500/10" : ""}`}
+              className={`inline-block text-[9px] font-black uppercase tracking-[3px] px-3 py-1.5 rounded border text-center min-w-[90px] ${isBanned ? "text-red-500 border-red-500/50 bg-red-500/10" : ""}`}
               style={
                 !isBanned
                   ? {
-                      color: tColor,
-                      borderColor: tColor,
-                      backgroundColor: `${tColor}10`,
+                      color: listBadgeColor,
+                      borderColor: listBadgeColor,
+                      backgroundColor: `${listBadgeColor}15`,
                     }
                   : {}
               }
             >
-              {op.tier || "FREE"}
+              {isQuestGuest ? "QUEST TIER" : `${op?.tier || "FREE"} TIER`}
             </span>
             <TooltipHover
-              text={`Úroveň Autorizácie: ${op.tier || "FREE"} TIER`}
-              dimColor={tColor}
+              text={`Úroveň Autorizácie: ${isQuestGuest ? "QUEST" : (op?.tier || "FREE")}`}
+              dimColor={listBadgeColor}
               position="top"
               align="center"
             />
           </div>
 
-          <div className="flex items-center gap-2">
-            <div className="relative group/tooltip hover:z-50">
-              <button
-                onClick={handleOpenProfile}
-                className="p-2 bg-white/5 hover:bg-white/10 text-white/70 hover:text-white border border-white/10 rounded-lg transition-colors"
-              >
-                <FileText size={14} />
-              </button>
-              <TooltipHover
-                text="Otvoriť Sémantický Dossier (Profil)"
-                dimColor="#ffffff"
-                align="right"
-              />
-            </div>
-
-            {canBan && op.id !== currentUser?.email && !isUntouchable && (
-              <>
-                <div className="w-px h-6 bg-white/10 mx-1 hidden sm:block"></div>
-                <div className="relative group/tooltip hover:z-50">
-                  <button
-                    onClick={() => handlePromote(op)}
-                    disabled={isBanned}
-                    className="p-2 bg-black/40 hover:bg-[#39FF14]/10 text-white/30 hover:text-[#39FF14] border border-white/5 hover:border-[#39FF14]/30 disabled:opacity-20 rounded-lg transition-colors"
-                  >
-                    <ArrowUpCircle size={14} />
-                  </button>
-                  <TooltipHover
-                    text="Povýšiť Operátora"
-                    dimColor="#39FF14"
-                    align="right"
-                  />
-                </div>
-                <div className="relative group/tooltip hover:z-50">
-                  <button
-                    onClick={() => handleDemote(op)}
-                    disabled={isBanned}
-                    className="p-2 bg-black/40 hover:bg-yellow-500/10 text-white/30 hover:text-yellow-500 border border-white/5 hover:border-yellow-500/30 disabled:opacity-20 rounded-lg transition-colors"
-                  >
-                    <ArrowDownCircle size={14} />
-                  </button>
-                  <TooltipHover
-                    text="Znížiť TIER"
-                    dimColor="#eab308"
-                    align="right"
-                  />
-                </div>
-                <div className="relative group/tooltip hover:z-50">
-                  <button
-                    onClick={() => handleBan(op)}
-                    className={`p-2 bg-black/40 hover:bg-[#FF003C]/10 rounded-lg transition-colors ${isBanned ? "text-[#FF003C] bg-[#FF003C]/10 border border-[#FF003C]/30" : "border border-white/5 hover:border-[#FF003C]/30 text-white/30 hover:text-[#FF003C]"}`}
-                  >
-                    <Ban size={14} />
-                  </button>
-                  <TooltipHover
-                    text={isBanned ? "Obnoviť (UNBAN)" : "Blokovať (BAN)"}
-                    dimColor="#FF003C"
-                    align="right"
-                  />
-                </div>
-                {canDeleteUser && (
-                  <div className="relative group/tooltip hover:z-50">
-                    <button
-                      onClick={() => handleDelete(op)}
-                      className="p-2 bg-black/40 hover:bg-red-600/10 text-white/30 hover:text-red-600 border border-white/5 hover:border-red-600/30 rounded-lg transition-colors"
-                    >
-                      <Trash2 size={14} />
-                    </button>
-                    <TooltipHover
-                      text="Trvalo Vymazať Entitu"
-                      dimColor="#dc2626"
-                      align="right"
-                    />
-                  </div>
-                )}
-              </>
-            )}
+          {/* Dossier Tlačidlo */}
+          <div className="relative group/tooltip hover:z-50">
+            <button
+              onClick={handleOpenProfile}
+              className="p-2 bg-white/5 hover:bg-white/10 text-white/70 hover:text-white border border-white/10 rounded-lg transition-colors"
+            >
+              <FileText size={14} />
+            </button>
+            <TooltipHover text="Otvoriť Sémantický Dossier" dimColor="#ffffff" align="right" />
           </div>
+
+          {/* Admin Rýchle Akcie */}
+          {canBan && op.id !== currentUser?.email && !isUntouchable && (
+            <div className="flex items-center gap-1.5 pl-2 border-l border-white/10">
+              <button
+                onClick={() => handlePromote(op)}
+                disabled={isBanned}
+                className="p-1.5 bg-black/40 text-white/30 hover:text-[#39FF14] hover:bg-[#39FF14]/10 rounded border border-white/5 transition-colors"
+              >
+                <ArrowUpCircle size={14} />
+              </button>
+              <button
+                onClick={() => handleDemote(op)}
+                disabled={isBanned}
+                className="p-1.5 bg-black/40 text-white/30 hover:text-yellow-500 hover:bg-yellow-500/10 rounded border border-white/5 transition-colors"
+              >
+                <ArrowDownCircle size={14} />
+              </button>
+              <button
+                onClick={() => handleBan(op)}
+                className={`p-1.5 bg-black/40 text-white/30 hover:text-[#FF003C] hover:bg-[#FF003C]/10 rounded border border-white/5 transition-colors ${isBanned ? "text-[#FF003C] bg-[#FF003C]/10" : ""}`}
+              >
+                <Ban size={14} />
+              </button>
+              {canDeleteUser && (
+                <button
+                  onClick={() => handleDelete(op)}
+                  className="p-1.5 bg-black/40 text-white/30 hover:text-red-600 hover:bg-red-600/10 rounded border border-white/5 transition-colors"
+                >
+                  <Trash2 size={14} />
+                </button>
+              )}
+            </div>
+          )}
         </div>
       </div>
     );
