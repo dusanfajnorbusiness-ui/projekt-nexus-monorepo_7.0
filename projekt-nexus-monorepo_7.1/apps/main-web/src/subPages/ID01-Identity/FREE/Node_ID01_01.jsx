@@ -23,9 +23,20 @@ import {
 import { TierBadge } from "@shared/components/TierBadge.jsx";
 import { SoundFX } from "@shared/utils/SoundEngine.js";
 import { GlobalPredFooterNode } from "@main-web/components/GlobalPredFooterNode.jsx";
-import { GlobalMediaPlayer } from "@shared/components/legacy-code-components/GlobalMediaPlayer.jsx";
+// 👑 V20 SSOT: Centrálny multimediálny prehrávač pre dimenzie (Audio + Video)
+import { GlobalMediaPlayerDIM } from "@shared/components/GlobalMediaPlayerDIM.jsx";
 import MetaTags from "@shared/components/MetaTags.jsx";
 import { DMLTooltip } from "@shared/components/DMLTooltip.jsx";
+// Google ADS & NexusKofiPromo
+import { ADS } from "@shared/components/ADS.jsx";
+
+// ============================================================================
+// 🔊 NEXUS SOUND ENGINE (V4.0 - BROWSER UNLOCK FIX)
+// DESIGNED BY | SERGEANT [CORE] DUŠAN FAJNOR
+// --------------------------------------------------------------------------
+// Účel: Matematická syntéza vĺn.
+// Fix: Prehliadače blokovali AudioContext. Pridaný prekážkový Touch-Unlocker.
+// ============================================================================
 
 // =====================================================================
 // 👑 HLAVNÝ KOMPONENT UZLA ID01_NODE_01 (PERSONAL)
@@ -527,9 +538,6 @@ export default function Node_ID01_01() {
     },
   };
 
-
-  
-
   return (
     <div
       className={`min-h-screen transition-colors duration-300 ${isDarkMode ? "bg-[#050A0E] text-gray-300" : "bg-[#252D35] text-gray-200"}`}
@@ -687,20 +695,30 @@ export default function Node_ID01_01() {
           </div>
         </section>
 
-        {/* =====================================================================
-            4. VIDEO INJEKTOR
-            ===================================================================== */}
-        <section className="mb-12 rounded-xl overflow-hidden border-2 border-[#39FF14]/30 shadow-lg">
+        {/* ===================================================================== */}
+        {/* 4. CENTRÁLNY MULTIMEDIÁLNY MATRIX (AUDIO & VIDEO STREAM HUB V20)      */}
+        {/* Súbor: GlobalMediaPlayerDIM.jsx (SSOT 16 DIM × 6 STUDIOS + 4AP + 2VP) */}
+        {/* Status: 100% OPERATIONAL // ZERO CRASH // FULL STREAM                 */}
+        {/* ===================================================================== */}
+        <section
+          className={`mb-12 rounded-xl overflow-hidden border-2 border-[#00f0ff]/30 shadow-lg relative z-20 bg-[#050A0E]/90 backdrop-blur-md`}
+        >
+          {/* HLAVIČKA UZLA S TELEMETRIOU */}
           <div className="bg-[#050A0E] py-2 px-4 border-b border-gray-800 flex justify-between items-center text-xs">
-            <span className="text-[#39FF14] font-bold font-mono uppercase tracking-widest flex items-center gap-2">
-              <PlayCircle className="w-4 h-4 text-[#39FF14]" />
-              GlobalNodeVideo: Video Injektor
+            <span className="text-[#00f0ff] font-bold font-mono uppercase tracking-widest flex items-center gap-2">
+              <PlayCircle className="w-4 h-4 text-[#00f0ff]" />
+              Centrálny Multimediálny Matrix: ID00
             </span>
-            <span className="text-gray-500 font-mono">
-              id01_node_01_personal_video
+            <span className="text-gray-400 font-mono text-[10px] flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#00f0ff] animate-pulse" />
+              ID00_ILUZIA_VEDOMIA // MATRIX V20.95
             </span>
           </div>
-          <GlobalNodeVideo nodeId="pkIdSHPusM8" dimColor="green" />
+
+          {/* OSTRÝ INJEKTOR PREHRÁVAČA */}
+          <div className="p-2 sm:p-4 bg-black/60 backdrop-blur-md">
+            <GlobalMediaPlayerDIM initialDimension="ID00" dimColor="#00f0ff" />
+          </div>
         </section>
 
         {/* =====================================================================
@@ -730,6 +748,15 @@ export default function Node_ID01_01() {
             <Sliders className="w-4 h-4" />
             ⚙️ AKČNÝ SIMULÁTOR
           </button>
+        </div>
+
+        {/* ======================================================================== */}
+        {/* 📢 ADS SLOT 1: BANNER (Horizontálny Upsell Nadradeného Tieru)            */}
+        {/* Umiestnenie: Pod Headerom / Hero sekciou, alebo tesne pod hlavným textom  */}
+        {/* Konverzný cieľ: Predaj TIER členstva (PROMIUM 49 € / OMEGA 490 €)         */}
+        {/* ======================================================================== */}
+        <div className="w-full my-8">
+          <ADS slotKey="BANNER" />
         </div>
 
         {/* =====================================================================
@@ -946,6 +973,15 @@ export default function Node_ID01_01() {
                 )}
               </div>
             </section>
+
+            {/* ======================================================================== */}
+            {/* 📢 ADS SLOT 2: GRID (In-Feed Natívna Karta v Mriežke Sektorov)            */}
+            {/* Umiestnenie: Vnútri `.map(...)` zoznamu kariet, napr. po každom 6. uzle    */}
+            {/* Konverzný cieľ: Okamžitý nákup OC Kreditov (500 OC až 16 500 OC)         */}
+            {/* ======================================================================== */}
+            <div className="col-span-full my-4 w-full">
+              <ADS slotKey="GRID" />
+            </div>
 
             {/* 🧩 HLAVNÝ OBSAH - DEKOMPRESIA (FÁZA MOFU - Painkiller) */}
             <section className="space-y-4">
@@ -1562,9 +1598,18 @@ export default function Node_ID01_01() {
           </section>
         )}
 
+        {/* ======================================================================== */}
+        {/* 📢 ADS SLOT 2: GRID (In-Feed Natívna Karta v Mriežke Sektorov)            */}
+        {/* Umiestnenie: Vnútri `.map(...)` zoznamu kariet, napr. po každom 6. uzle    */}
+        {/* Konverzný cieľ: Okamžitý nákup OC Kreditov (500 OC až 16 500 OC)         */}
+        {/* ======================================================================== */}
+        <div className="col-span-full my-4 w-full">
+          <ADS slotKey="GRID" />
+        </div>
+
         {/* =====================================================================
-            5D. TRINITY APPS (LEXIKON ACCORDION OVERVIEW - RESPONSIVE SHIELD V6.5)
-            ===================================================================== */}
+          5D. TRINITY APPS (LEXIKON ACCORDION OVERVIEW - RESPONSIVE SHIELD V6.5)
+          ===================================================================== */}
         <section className="mt-12 space-y-4">
           <div className="flex items-center gap-2 text-xs font-mono text-gray-500 uppercase tracking-widest">
             <BookOpen className="w-3.5 h-3.5 text-[#39FF14]" />
@@ -1692,15 +1737,6 @@ export default function Node_ID01_01() {
           </div>
         </section>
 
-        {/* 🎙️ DOPLNKOVÝ AUDIO MODUL */}
-        <section className="my-12 rounded-xl overflow-hidden border border-gray-800 bg-[#050A0E]/40 p-6 relative z-10">
-          <div className="text-xs text-[#BF00FF] font-bold font-mono mb-3 uppercase tracking-widest flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#BF00FF] animate-ping" />
-            <span>🎙️ Doplnkový Audio Modul: Inštalačný podcast</span>
-          </div>
-          <GlobalNodePodcast nodeId={NODE_ID} dimColor="#BF00FF" />
-        </section>
-
         {/* =====================================================================
             🚀 UPLINK TERMINAL (Vykonaj akciu hneď teraz!)
             ===================================================================== */}
@@ -1787,6 +1823,15 @@ export default function Node_ID01_01() {
             <span>Secure Tunnel: Encrypted TLS_v1.3</span>
           </div>
         </section>
+
+        {/* ======================================================================== */}
+        {/* 📢 ADS SLOT 3: STICKY (Spodná Kotva / Pre-Footer Terminal)                */}
+        {/* Umiestnenie: Na samom spodku stránky, tesne nad globálnou pätou (Footer)  */}
+        {/* Konverzný cieľ: B2B/B2P Konverzia – 18 IT Služieb Agentúry Nexus Agency   */}
+        {/* ======================================================================== */}
+        <div className="w-full mt-16 mb-8">
+          <ADS slotKey="STICKY" />
+        </div>
 
         {/* =====================================================================
             6. GLOBAL PRED-FOOTER & FOOTER

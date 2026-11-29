@@ -1,166 +1,30 @@
-import { HomePageHeader } from "@main-web/components/HomePageHeader.jsx";
-// ============================================================================
-// ⚠️ OSTRÉ PRODUKČNÉ IMPORTY (ODKOMENTUJ VO SVOJOM VS CODE) ⚠️
-// ============================================================================
+/* eslint-disable no-undef */
+import React, { useEffect, useMemo, useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
+import {
+  Crown,
+  Filter,
+  Globe,
+  Grid2X2,
+  LayoutGrid,
+  List,
+  Search,
+  Shield,
+  Target,
+  Terminal,
+} from "lucide-react";
 
-import { DIMENSION_DESCRIPTIONS } from "@main-web/data/DimensionDescriptions.js";
+// ============================================================================
+// ⚠️ OSTRÉ PRODUKČNÉ IMPORTY (V20 KÁNON)
+// ============================================================================
+import { HomePageHeader } from "@main-web/components/HomePageHeader.jsx";
+import { HomePageGridCard } from "@main-web/components/GridCards/HomePageGridCard.jsx";
 import { GlobalMediaPlayer } from "@shared/components/legacy-code-components/GlobalMediaPlayer.jsx";
 import { DIMENSIONS } from "@shared/data/nexusConfig.js";
-import { checkPermission } from "@shared/data/permissionsRegistry.js";
 import { SEO_REGISTRY } from "@shared/data/seoRegistry.js";
 import { SoundFX } from "@shared/utils/SoundEngine.js";
-import { Crown, FileText, Filter, Globe, Grid2X2, LayoutGrid, List, Search, Shield, Target, Terminal } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
-import React from "react";
-import { useNavigate } from "react-router-dom";
-import { Link } from "react-router-dom";
-
-const DIMENSION_TAGS = {
-  ID00: {
-    short: "ISM",
-    full: "Inteligentný Systémový Mentoring",
-    color: "#FFFFFF",
-  },
-  ID01: { short: "OSI", full: "Osobný Rast a Identita", color: "#39FF14" },
-  ID02: { short: "PHP", full: "Produktivita a Hlboká Práca", color: "#FFEB3B" },
-  ID03: { short: "ROF", full: "Riadenie Osobných Financií", color: "#FFD700" },
-  ID04: { short: "TZP", full: "Tvorba Zisku a Podnikanie", color: "#FFAA00" },
-  ID05: { short: "IPP", full: "Investície a Pasívny Príjem", color: "#FF8C00" },
-  ID06: {
-    short: "AUŠ",
-    full: "Akcelerované Učenie a Štúdium",
-    color: "#BF00FF",
-  },
-  ID07: { short: "RIT", full: "Rozvoj IT Zručností", color: "#8A2BE2" },
-  ID08: {
-    short: "SLD",
-    full: "Sémantická Literárna Databáza",
-    color: "#00FFFF",
-  },
-  ID09: { short: "TMG", full: "Taktické Myslenie a Gaming", color: "#FF003C" },
-  ID10: {
-    short: "NDB",
-    full: "Nenáboženské Duchovno a Bytie",
-    color: "#0044FF",
-  },
-  ID11: {
-    short: "MFR",
-    full: "Mentálna a Fyzická Regenerácia",
-    color: "#FFBF00",
-  },
-  ID12: { short: "CKM", full: "Centrálny Kódex Matrixu", color: "#6B21A8" },
-  ID13: {
-    short: "ADN",
-    full: "Architektúra Denných Návykov",
-    color: "#1E3A8A",
-  },
-  ID14: { short: "OKS", full: "Otvorená Komunikačná Sieť", color: "#FF1493" },
-  ID15: {
-    short: "DTC",
-    full: "Digitálny Testament a Cintorín",
-    color: "#4A4A4A",
-  },
-  SYS01: { short: "SYS", full: "Video Nodes", color: "#FF0000" },
-  SYS02: { short: "SYS", full: "Mentoring", color: "#E91E63" },
-  SYS03: { short: "SYS", full: "Nexus Img Gallery", color: "#BF00FF" },
-  SYS04: { short: "SYS", full: "Nexus Video Gallery", color: "#FF0000" },
-  SYS05: { short: "SYS", full: "Master Directory", color: "#39FF14" },
-};
-
-// ============================================================================
-// ⚡ LOKÁLNE PRODUKČNÉ KONŠTANTY (NEMAŽTE, MUSIA TU OSTAŤ)
-// Tieto konštanty neslúžia ako Mock. Sú to reálne UI texty a zálohy.
-// ============================================================================
-const FALLBACK_DESCRIPTIONS = {
-  ID00: "Rozhranie pre priamy neurálny dialóg s AI Gemini. Miesto, kde sa surové otázky operátora stretávajú s kybernetickou analýzou a logikou systému.",
-  ID01: "Základná doska tvojho súčasného Avatara. Tu prebieha hĺbková dekonštrukcia eGa a hľadanie nulového bodu 'JA SOM'.",
-  ID02: "Motor tvojej reality. Sektor zameraný na elimináciu digitálneho a mentálneho trenia v procese tvorby cez protokoly Agile a Deep Work.",
-  ID03: "Operačný systém pre tok tvojho kapitálu. Tu zvyšujeme finančné IQ a gramotnosť na úroveň, kedy peniaze prestávajú byť cieľom.",
-  ID04: "Inžiniersky prístup k budovaniu biznis štruktúr a tvojej osobnej značky. Revenue Architect navrhuje autonómne systémy.",
-  ID05: "Vrchol finančnej transformácie. Hacking investičného Matrixu cez multiplikáciu aktív, nehnuteľností a digitálneho zlata.",
-  ID06: "Modul pre efektívne nasávanie informácií. Tréning neuroplasticity a využitie kognitívnych techník na maximalizáciu kapacity.",
-  ID07: "Expertná matica technických zručností. Tvrdé dáta a hard-skills potrebné pre beh v IT landscape.",
-  ID08: "Prázdne zrkadlo tvojho poznania. Tu prebieha proces 'odučenia sa' zbytočných vedomostí. Hľadanie pravdy v tichu.",
-  ID09: "Svätyňa virtuálneho bojovníka a Avatara zombieSergeant. Herné svety ako laboratórium pre tréning stratégie.",
-  ID10: "Domov a Absolútne Bytie. Wu-wei – konanie nekonaním. Vypnutie všetkých programov. Defragmentácia disku.",
-  ID11: "Servisná zóna tvojho hardvéru. Biohacking, obnova spánkových cyklov a mentálna hygiena pre hlboký reset.",
-  ID12: "Základný zákonník a etika operovania v Sieti. Nexus Codex definuje pravidlá sémantickej architektúry.",
-  ID13: "Programovanie časových cyklov. Budovanie návykov, ktoré bežia ako nezničiteľných skriptov v pozadí tvojho života.",
-  ID14: "Sémantické vysielanie Architekta. Verejný logbook, miesto pre diskusiu a prepojenie všetkých entít v Sieti.",
-  ID15: "Digitálny cintorín a archív úpadku. Miesto, kde končí expanzia a začína zánik (Format C:). Uzol pre uloženie digitálneho testamentu a úplná defragmentácia strachu z 'Game Over'.",
-
-  SYS01:
-    "Zoznamy a odkazy na video uzly. Bezplatná databáza video obsahu pre návštevníkov Siete a organický Traffic.",
-  SYS02:
-    "Prémiové záznamy a streamy z mentoringu. Zatiaľ offline (uzamknuté v cloude). Pripravovaný exkluzívny obsah pre operátorov.",
-  SYS03:
-    "Galéria obrazových dát. Obsahuje vizuály 21 kampaní, 16 dimenzií a systémových štítov. Obrázky zadarmo pre návštevníkov.",
-  SYS04:
-    "Galéria video dát. Archív 21 video kampaní, Intros a Outros sekvencií pre všetky dimenzie a uzly.",
-  SYS05:
-    "Centrálny z-indexovaný register všetkých odkazov, sietí, agentúr a portov Architekta. (NEXUS LINKTREE).",
-};
-
-const UI_SPACE_NAMES = {
-  ID00: "Mentor UI SPACE",
-  ID01: "Personal UI SPACE",
-  ID02: "Work UI SPACE",
-  ID03: "Finance UI SPACE",
-  ID04: "Business UI SPACE",
-  ID05: "Investments UI SPACE",
-  ID06: "Study UI SPACE",
-  ID07: "Professional UI SPACE",
-  ID08: "Reader UI SPACE",
-  ID09: "Player UI SPACE",
-  ID10: "Home UI SPACE",
-  ID11: "Recovery UI SPACE",
-  ID12: "Codex UI SPACE",
-  ID13: "Habits UI SPACE",
-  ID14: "Blog UI SPACE",
-  ID15: "Death UI SPACE",
-
-  SYS01: "Video Nodes UI SPACE",
-  SYS02: "Mentoring UI SPACE",
-  SYS03: "Image Gallery UI SPACE",
-  SYS04: "Video Gallery UI SPACE",
-  SYS05: "Directory UI SPACE",
-};
-
-// ============================================================================
-// 🖼️ SUPABASE STORAGE MASTER CDN REGISTER (21 ENTÍT PRE HOMEPAGE)
-// ============================================================================
-
-const CDN_DIM_16X9 =
-  "https://ljyvsolsgliephsfkfgx.supabase.co/storage/v1/object/public/shop/images/dimenzieMaster/16x9_desktop";
-const CDN_SYS_16X9 =
-  "https://ljyvsolsgliephsfkfgx.supabase.co/storage/v1/object/public/shop/images/sys01-05_modulMaster/16x9_desktop";
-
-const HOMEPAGE_CARD_IMAGES = {
-  // 16 Kognitívnych Dimenzií (ID00 - ID15)
-  ID00: `${CDN_DIM_16X9}/id00-mentor-hub-16x9.jpg`,
-  ID01: `${CDN_DIM_16X9}/id01-identity-core-16x9.jpg`,
-  ID02: `${CDN_DIM_16X9}/id02-the-workflow-16x9.jpg`,
-  ID03: `${CDN_DIM_16X9}/id03-cash-engine-16x9.jpg`,
-  ID04: `${CDN_DIM_16X9}/id04-revenue-architect-16x9.jpg`,
-  ID05: `${CDN_DIM_16X9}/id05-assets-matrix-16x9.jpg`,
-  ID06: `${CDN_DIM_16X9}/id06-data-absorber-16x9.jpg`,
-  ID07: `${CDN_DIM_16X9}/id07-skills-tree-16x9.jpg`,
-  ID08: `${CDN_DIM_16X9}/id08-empty-book-16x9.jpg`,
-  ID09: `${CDN_DIM_16X9}/id09-sergeant-core-16x9.jpg`,
-  ID10: `${CDN_DIM_16X9}/id10-nonidentity-core-16x9.jpg`,
-  ID11: `${CDN_DIM_16X9}/id11-the-recovery-16x9.jpg`,
-  ID12: `${CDN_DIM_16X9}/id12-nexus-codex-16x9.jpg`,
-  ID13: `${CDN_DIM_16X9}/id13-nexus-habits-16x9.jpg`,
-  ID14: `${CDN_DIM_16X9}/id14-nexus-blog-16x9.jpg`,
-  ID15: `${CDN_DIM_16X9}/id15-death-core-16x9.jpg`,
-
-  // 5 Systémových Modulov (SYS01 - SYS05)
-  SYS01: `${CDN_SYS_16X9}/SYS01_VIDEO-NODES-16x9.jpg`,
-  SYS02: `${CDN_SYS_16X9}/SYS02_MENTORING-16x9.jpg`,
-  SYS03: `${CDN_SYS_16X9}/SYS03_NEXUS-IMG-GALLERY-16x9.jpg`,
-  SYS04: `${CDN_SYS_16X9}/SYS04_NEXUS-VIDEO-GALLERY-16x9.jpg`,
-  SYS05: `${CDN_SYS_16X9}/SYS05_MASTER-DIRECTORY-16x9.jpg`,
-};
+import { NODE_STATUS_REGISTRY } from "@main-web/data/NodeStatusRegistry.js";
+import { ADS } from "@shared/components/ADS.jsx";
 
 // ============================================================================
 // ⚡ EVENT DATA SEED
@@ -176,7 +40,7 @@ const EVENT_TYPES = [
   {
     id: "REACTION_BRAIN",
     name: "Sokratov Mesiac",
-    desc: "Získaj najviac BRAIN (Múdre) reakcií.",
+    desc: "Získaj najviac BRAIN reakcií.",
     icon: "🧠",
     bonusOC: "+0.2",
   },
@@ -210,77 +74,21 @@ const EVENT_TYPES = [
   },
 ];
 
-const getActualOnlineNodesCount = (dimensionId) => {
-  if (typeof NODE_STATUS_REGISTRY === "undefined" || !NODE_STATUS_REGISTRY)
-    return 0;
-  let count = 0;
-  const prefix = `${dimensionId}-`;
-  for (const [key, status] of Object.entries(NODE_STATUS_REGISTRY)) {
-    if (key.startsWith(prefix) && status === "ONLINE") count++;
-  }
-  return count;
+const SUBDOMAIN_MAP = {
+  ID00: "mentor.projekt-nexus.sk",
+  ID01: "personal.projekt-nexus.sk",
+  ID02: "work.projekt-nexus.sk",
+  ID03: "finance.projekt-nexus.sk",
+  ID04: "business.projekt-nexus.sk",
+  ID05: "investments.projekt-nexus.sk",
+  ID10: "home.projekt-nexus.sk",
+  ID14: "blog.projekt-nexus.sk",
+  SYS01: "projekt-nexus.sk/video_nodes",
+  SYS02: "projekt-nexus.sk/video_mentoring",
+  SYS03: "projekt-nexus.sk/nexus_img_gallery",
+  SYS04: "projekt-nexus.sk/nexus_video_gallery",
 };
 
-// ============================================================================
-// ⚡ VIZUÁLNY TACHOMETER (Počet uzlov)
-// ============================================================================
-const ContentTachometer = ({ dimensionId, currentNodes, maxNodes = 100 }) => {
-  const size = 52;
-  const cRadius = 22;
-  const stroke = 4;
-  const center = size / 2;
-  const circumference = cRadius * 2 * Math.PI;
-  const percent = Math.round((currentNodes / maxNodes) * 100);
-  const visualValue = Math.min(percent, 100);
-  const strokeDashoffset = circumference - (visualValue / 100) * circumference;
-
-  let color = "#ef4444";
-  if (percent >= 50 && percent < 80) color = "#f97316";
-  if (percent >= 80 && percent <= 100) color = "#39FF14";
-  if (percent > 100) color = "#00FFFF";
-
-  return (
-    <div
-      className="relative flex items-center justify-center bg-black/80 rounded-full shadow-lg border border-white/5 shrink-0 cursor-help group/tacho"
-      title={`Sektor ${dimensionId}: Dekódovaných ${currentNodes} z ${maxNodes} uzlov`}
-    >
-      <svg height={size} width={size} className="-rotate-90">
-        <circle
-          stroke="rgba(255,255,255,0.05)"
-          fill="transparent"
-          strokeWidth={stroke}
-          r={cRadius}
-          cx={center}
-          cy={center}
-        />
-        <circle
-          stroke={color}
-          fill="transparent"
-          strokeWidth={stroke}
-          strokeDasharray={circumference}
-          style={{ strokeDashoffset }}
-          strokeLinecap="round"
-          r={cRadius}
-          cx={center}
-          cy={center}
-          className="transition-all duration-1000 ease-out"
-        />
-      </svg>
-      <div className="absolute flex flex-col items-center justify-center leading-none group-hover/tacho:scale-110 transition-transform">
-        <span className="text-[10px] font-black" style={{ color }}>
-          {percent}%
-        </span>
-        <span className="text-[6px] font-mono font-bold text-white/40">
-          {currentNodes}/{maxNodes}
-        </span>
-      </div>
-    </div>
-  );
-};
-
-// ============================================================================
-// 🏠 HLAVNÝ KOMPONENT: HOME PAGE
-// ============================================================================
 export const HomePage = ({
   userState,
   setShowUplink,
@@ -293,7 +101,7 @@ export const HomePage = ({
   const [tierFilter, setTierFilter] = useState("ALL");
   const [viewMode, setViewMode] = useState("GRID_MD");
 
-  // 🚀 FORCED SCROLL-TO-TOP (Reset osi Y pri načítaní stránky)
+  // 🚀 FORCED SCROLL-TO-TOP
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
   }, []);
@@ -301,11 +109,11 @@ export const HomePage = ({
   const currentMonth = new Date().getMonth();
   const currentEvent = EVENT_TYPES[currentMonth % EVENT_TYPES.length];
 
-  // Zistenie TIERu pre prepínanie Bannerov
   const currentUser =
     typeof window !== "undefined"
       ? JSON.parse(localStorage.getItem("nexus_active_identity") || "{}")
       : {};
+
   const isOmegaOrHigher =
     currentUser?.tier === "OMEGA" ||
     currentUser?.tier === "MASTER" ||
@@ -313,41 +121,32 @@ export const HomePage = ({
     currentUser?.tier === "ADMIN" ||
     currentUser?.tier === "MODERATOR";
 
-  // 🚀 UNIVERZÁLNY MATRIX NAVIGÁTOR (Soft-Routing cez useNavigate)
+  // 🚀 UNIVERZÁLNY MATRIX NAVIGÁTOR (Soft-Routing)
   const navigateMatrix = (e, targetUrl, localTab = null) => {
-    if (e) e.preventDefault(); // 🛑 Absolútny zákaz tvrdého reloadu!
+    if (e && typeof e.preventDefault === "function") e.preventDefault();
     if (typeof SoundFX !== "undefined" && SoundFX.click) SoundFX.click();
 
-    // console.log(`[SOFT-ROUTING]: Smerujem entitu na -> ${targetUrl}`);
-
-    // 1. Zmena URL cez lokálny React Router bez zabitia stavov
     navigate(targetUrl);
-
-    // 2. Vystrelenie signálu pre App.jsx (Senzor Reality), aby prefarbil UI (blesky, lasery)
     window.dispatchEvent(new Event("popstate"));
 
-    // 3. Ak ideme hlboko do sekcie, prepneme aj vnútorný Tab
     if (localTab) {
       setTimeout(() => {
         window.dispatchEvent(
           new CustomEvent("nexus_switch_local_tab", { detail: localTab }),
         );
-      }, 600); // 🛑 OCHRANNÝ ŠTÍT: Zvýšené zo 100ms na 600ms pre bezpečné cloud načítanie!
+      }, 600);
     }
-
     window.scrollTo(0, 0);
   };
 
   // 1. Dátový Kompilátor TIERov
   const getTierForNode = (id) => {
-    // 🛡️ Špecifické farby pre Systémové Uzly (SYS) podľa Master Mapy V20
-    if (id === "SYS01") return { level: "FREE", color: "#00FFFF" }; // (Cyan)
-    if (id === "SYS02") return { level: "OMEGA", color: "#FFD700" }; // (Zlatá)
-    if (id === "SYS03") return { level: "FREE", color: "#00FFFF" }; // (Cyan)
-    if (id === "SYS04") return { level: "FREE", color: "#00FFFF" }; // (Cyan)
-    if (id === "SYS05") return { level: "FREE", color: "#00FFFF" }; // (Cyan)
+    if (id === "SYS01") return { level: "FREE", color: "#00FFFF" };
+    if (id === "SYS02") return { level: "OMEGA", color: "#FFD700" };
+    if (id === "SYS03") return { level: "FREE", color: "#00FFFF" };
+    if (id === "SYS04") return { level: "FREE", color: "#00FFFF" };
+    if (id === "SYS05") return { level: "FREE", color: "#00FFFF" };
 
-    // Pridané ID15, zmazaný VIDEO_MENTORING z OMEGA
     const FREE_NODES = [
       "ID00",
       "ID01",
@@ -367,32 +166,39 @@ export const HomePage = ({
     return { level: "LOCKED", color: "#FF003C" };
   };
 
-  const SUBDOMAIN_MAP = {
-    ID00: "mentor.projekt-nexus.sk",
-    ID01: "personal.projekt-nexus.sk",
-    ID02: "work.projekt-nexus.sk",
-    ID03: "finance.projekt-nexus.sk",
-    ID04: "business.projekt-nexus.sk",
-    ID05: "investments.projekt-nexus.sk",
-    ID10: "home.projekt-nexus.sk",
-    ID14: "blog.projekt-nexus.sk",
-    SYS01: "projekt-nexus.sk/video_nodes",
-    SYS02: "projekt-nexus.sk/video_mentoring",
-    SYS03: "projekt-nexus.sk/nexus_img_gallery",
-    SYS04: "projekt-nexus.sk/nexus_video_gallery",
+  const getActualOnlineNodesCount = (dimensionId) => {
+    if (typeof NODE_STATUS_REGISTRY === "undefined" || !NODE_STATUS_REGISTRY)
+      return 0;
+    let count = 0;
+    const prefix = `${dimensionId}-`;
+    for (const [key, status] of Object.entries(NODE_STATUS_REGISTRY)) {
+      if (key.startsWith(prefix) && status === "ONLINE") count++;
+    }
+    return count;
   };
 
-  // 2. Extrakcia zoznamu kariet s aplikovanými filtrami
+  // 2. Extrakcia kariet s filtrami
   const filteredItems = useMemo(() => {
     const allItems = [
       ...(DIMENSIONS || [])
-        .filter((d) => d.type === "DIM" || !d.type) // ⚡ OCHRANA: Pustí len hlavné Dimenzie, ignoruje STK (Blog kategórie) a SYS
-        .map((d) => ({
-          ...d,
-          type: "DIMENSION",
-          url: SUBDOMAIN_MAP[d.id] || "projekt-nexus.sk",
-        })),
-      // 🛡️ Mŕtvy kód "VIDEO_MENTORING" zmazaný. Nasadené nové systémové uzly a ID15.
+        .filter((d) => d.type === "DIM" || !d.type)
+        .map((d) => {
+          const coreKey = `${d.id}_CORE`;
+          const actualOnlineCount = getActualOnlineNodesCount(d.id);
+          const isOnline =
+            typeof NODE_STATUS_REGISTRY !== "undefined" &&
+            (NODE_STATUS_REGISTRY[coreKey] === "ONLINE" ||
+              actualOnlineCount > 0);
+
+          return {
+            ...d,
+            type: "DIMENSION",
+            url: SUBDOMAIN_MAP[d.id] || "projekt-nexus.sk",
+            isOnline: isOnline,
+            status: isOnline ? "ONLINE" : "OFFLINE",
+            onlineNodesCount: actualOnlineCount,
+          };
+        }),
       {
         id: "ID15",
         type: "DIMENSION",
@@ -435,15 +241,14 @@ export const HomePage = ({
         url: "projekt-nexus.sk/sys05-directory",
       },
     ];
+
     return allItems.filter((item) => {
-      // Zabezpečíme, že aj SYS uzly hľadajú v registri svoju _CORE príponu
       const isOnline =
         typeof NODE_STATUS_REGISTRY !== "undefined" &&
         NODE_STATUS_REGISTRY[
           `${item.id}${item.type === "DIMENSION" || item.id.includes("SYS") ? "_CORE" : ""}`
         ] === "ONLINE";
 
-      // console.log(`[SYS_LOG]: Filter Status pre ${item.id}: isOnline=${isOnline}`);
       const matchesSearch =
         item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
         item.id.toLowerCase().includes(searchQuery.toLowerCase());
@@ -460,17 +265,20 @@ export const HomePage = ({
   return (
     <div className="min-h-screen bg-[#030507] text-[#b3d4d6] font-mono selection:bg-white selection:text-black p-4 md:p-8">
       <div className="max-w-[1600px] mx-auto pb-32">
-        <HomePageHeader themeColor={themeColor || "#00f3ff"} dimensionName="MAIN MATRIX HUB" />
+        <HomePageHeader
+          themeColor={themeColor || "#00f3ff"}
+          dimensionName="MAIN MATRIX HUB"
+        />
 
-      <header className="my-8 space-y-6 text-center md:text-left border-b border-white/10 pb-8">
+        <header className="my-8 space-y-6 text-center md:text-left border-b border-white/10 pb-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="space-y-3 max-w-3xl">
-              <div 
+              <div
                 className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest border"
                 style={{
                   borderColor: `${themeColor || "#39FF14"}40`,
                   backgroundColor: `${themeColor || "#39FF14"}10`,
-                  color: themeColor || "#39FF14"
+                  color: themeColor || "#39FF14",
                 }}
               >
                 <Terminal size={14} className="animate-pulse" />
@@ -478,10 +286,10 @@ export const HomePage = ({
               </div>
               <h1 className="text-3xl md:text-5xl font-black uppercase tracking-tight text-white leading-none">
                 JEDNOČLENNÁ{" "}
-                <span 
-                  style={{ 
+                <span
+                  style={{
                     color: themeColor || "#39FF14",
-                    filter: `drop-shadow(0 0 15px ${themeColor || "#39FF14"}60)`
+                    filter: `drop-shadow(0 0 15px ${themeColor || "#39FF14"}60)`,
                   }}
                 >
                   IT ARMÁDA
@@ -489,47 +297,38 @@ export const HomePage = ({
                 & MATRICA
               </h1>
               <p className="text-sm text-zinc-400 font-sans leading-relaxed">
-                Hlavný riadiaci uzol OS Genesis. Symbióza Avatar Architecta a CyberTech AI. 16 sémantických dimenzií (ID00 – ID15), dekonštrukcia Ega, kybernetická terapia a digitálny ekosystém V20 s nulovým balastom.
+                Hlavný riadiaci uzol OS Genesis. Symbióza Avatar Architecta a
+                CyberTech AI. 16 sémantických dimenzií (ID00 – ID15),
+                dekonštrukcia Ega, kybernetická terapia a digitálny ekosystém
+                V20 s nulovým balastom.
               </p>
             </div>
           </div>
         </header>
 
-        {/* 🎬 MASTER MEDIA PLAYER (MANIFESTO_GENESIS) */}
+        {/* 🎬 MASTER MEDIA PLAYER */}
         <div className="my-8 w-full animate-in fade-in duration-700">
-          <GlobalMediaPlayer 
-            mediaId="MANIFESTO_GENESIS" 
-            dimColor={themeColor || "#00B4D8"} 
+          <GlobalMediaPlayer
+            mediaId="MANIFESTO_GENESIS"
+            dimColor={themeColor || "#00B4D8"}
           />
         </div>
 
-        {/* ============================================================================ */}
         {/* 🌐 MANIFEST: DEFINÍCIA A FILOZOFIA SYSTÉMU */}
-        {/* ============================================================================ */}
-
-        {/* 👇 CHAMELEÓN REZ 1: Odstránená fialová z okraja (nahradená jemnou bielou pre hover) 👇 */}
         <div className="bg-[#050a0e]/80 backdrop-blur-md border border-white/10 hover:border-white/20 rounded-[2rem] p-6 md:p-10 mb-8 shadow-2xl relative overflow-hidden group transition-all duration-500">
-          {/* 👇 CHAMELEÓN REZ 2: Dynamická žiara (Glow) napojená na systémovú farbu 👇 */}
           <div
             className="absolute -top-20 -left-20 w-80 h-80 blur-[100px] rounded-full pointer-events-none transition-opacity duration-500 opacity-10 group-hover:opacity-30"
             style={{ backgroundColor: themeColor }}
-          ></div>
+          />
 
           <div className="relative z-10">
-            {/* Hlavička bloku */}
             <h2 className="text-xl md:text-2xl font-black uppercase tracking-widest text-white mb-6 flex items-center gap-3">
-              {/* 👇 CHAMELEÓN REZ: Odstránená fialová, pridaný themeColor 👇 */}
-              <span
-                id="nexus-home-filosophy"
-                className="transition-colors duration-500"
-                style={{ color: themeColor }}
-              >
+              <span id="nexus-home-filosophy" style={{ color: themeColor }}>
                 1.
               </span>{" "}
               DEFINÍCIA A FILOZOFIA SYSTÉMU
             </h2>
 
-            {/* Sémantický text - Home UI Space Karta 1 */}
             <div className="space-y-6 text-sm md:text-base text-zinc-400 leading-[2.2] font-mono text-justify">
               <p>
                 <strong className="text-white">
@@ -547,7 +346,6 @@ export const HomePage = ({
                 tvojej reality.
               </p>
 
-              {/* Výstražný blok s červenou líniou na boku */}
               <div className="border-l-2 border-red-500 pl-4 py-1 my-4 bg-red-950/20 rounded-r">
                 <span className="block text-red-500 font-bold tracking-widest mb-2">
                   🛡️ VÝSTRAHA SYSTÉMU:
@@ -576,11 +374,9 @@ export const HomePage = ({
                 <span className="text-emerald-400 font-extrabold underline decoration-emerald-500 decoration-2 underline-offset-4 cursor-pointer hover:text-emerald-300 transition-colors">
                   Root Access
                 </span>{" "}
-                (správcovský prístup) nad svojím časom, prácou, peniazmi a
-                prítomnosťou.
+                nad svojím časom, prácou, peniazmi a prítomnosťou.
               </p>
 
-              {/* Aktívny prepojovací port s cyanovou líniou */}
               <p className="text-zinc-200 border-l-2 border-cyan-500 pl-4 italic bg-cyan-950/10 py-2 rounded-r">
                 Rozhranie je online. Port na prepojenie je otvorený. Nastav si
                 svoj vlastný systém slobodného bytia.
@@ -589,14 +385,11 @@ export const HomePage = ({
           </div>
         </div>
 
-        {/* ⚡ DUAL BANNER SYSTEM (SHOP Promo / MATRIX SÚŤAŽ) */}
-        {/* 👇 PRIDANÉ ID PRE HAMBURGER MENU 👇 */}
-
+        {/* ⚡ DUAL BANNER SYSTEM */}
         <div
           id="nexus-home-banners"
           className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12 animate-in slide-in-from-bottom-4 duration-1000"
         >
-          {/* Vždy viditeľný SHOP Banner pre tých pod OMEGA (Upsell mechanika) */}
           {!isOmegaOrHigher && (
             <div
               onClick={(e) => navigateMatrix(e, "/shop/tiers", "tiers")}
@@ -619,10 +412,8 @@ export const HomePage = ({
             </div>
           )}
 
-          {/* EVENT BANNER (Súťaž Mesiaca) */}
           <div
             onClick={(e) =>
-              // 🛑 FIX: Zmenené z "OPERATORS" (hlavný zoznam) na "matrix_sutaz" (cieľový tab súťaže)
               navigateMatrix(e, "/operators/matrix-sutaz", "matrix_sutaz")
             }
             className={`bg-gradient-to-br from-[#00FFFF]/10 to-black border border-[#00FFFF]/20 rounded-3xl p-8 cursor-pointer group hover:border-[#00FFFF]/50 transition-all shadow-[0_0_30px_rgba(0,255,255,0.05)] relative overflow-hidden flex flex-col justify-center h-[200px] ${isOmegaOrHigher ? "md:col-span-2" : ""}`}
@@ -655,8 +446,16 @@ export const HomePage = ({
           </div>
         </div>
 
-        {/* 🚀 TOOLBAR (Filtre, Hľadanie, TIER, View) */}
+        {/* ======================================================================== */}
+        {/* 📢 ADS SLOT 1: BANNER (Horizontálny Upsell Nadradeného Tieru)            */}
+        {/* Umiestnenie: Pod Headerom / Hero sekciou, alebo tesne pod hlavným textom  */}
+        {/* Konverzný cieľ: Predaj TIER členstva (PROMIUM 49 € / OMEGA 490 €)         */}
+        {/* ======================================================================== */}
+        <div className="w-full my-8">
+          <ADS slotKey="BANNER" />
+        </div>
 
+        {/* 🚀 TOOLBAR */}
         <div
           id="nexus-home-toolbar"
           className="flex flex-col xl:flex-row gap-6 justify-between items-center mb-12 bg-black/40 p-4 rounded-3xl border border-white/5 backdrop-blur-md sticky top-6 z-40 shadow-xl"
@@ -676,7 +475,6 @@ export const HomePage = ({
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-4 w-full xl:w-auto">
-            {/* Filter Statusu */}
             <div className="flex gap-2 bg-white/5 border border-white/10 rounded-2xl p-1.5 w-full sm:w-auto justify-center">
               <Filter
                 size={14}
@@ -696,7 +494,6 @@ export const HomePage = ({
               ))}
             </div>
 
-            {/* ⚡ OBNOVENÝ FILTER: TIER (FREE, PRO, OMEGA) */}
             <div className="flex gap-2 bg-white/5 border border-white/10 rounded-2xl p-1.5 hidden lg:flex">
               <Shield size={14} className="text-white/20 ml-3 mr-1 mt-2.5" />
               {["ALL", "FREE", "PRO", "OMEGA"].map((t) => (
@@ -727,7 +524,6 @@ export const HomePage = ({
               ))}
             </div>
 
-            {/* ⚡ OBNOVENÝ FILTER: PREPÍNAČE POHĽADU */}
             <div className="flex items-center bg-white/5 border border-white/10 rounded-2xl p-1.5 hidden xl:flex">
               <button
                 onClick={() => {
@@ -773,308 +569,40 @@ export const HomePage = ({
           </div>
         ) : (
           <div
-            className={`grid gap-6 xl:gap-8 ${viewMode === "GRID_MD" ? "grid-cols-1 md:grid-cols-2 xl:grid-cols-3" : viewMode === "GRID_SM" ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" : "grid-cols-1"}`}
+            className={`grid gap-6 xl:gap-8 ${
+              viewMode === "GRID_MD"
+                ? "grid-cols-1 md:grid-cols-2 xl:grid-cols-3"
+                : viewMode === "GRID_SM"
+                  ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+                  : "grid-cols-1"
+            }`}
           >
-            {filteredItems.map((item) => {
-              // 1. Zabezpečenie čítania statusu z Registra (Aj pre ID aj pre SYS)
-              const isOnline =
-                typeof NODE_STATUS_REGISTRY !== "undefined" &&
-                NODE_STATUS_REGISTRY[
-                  `${item.id}${item.type === "DIMENSION" || item.id.includes("SYS") ? "_CORE" : ""}`
-                ] === "ONLINE";
-
-              const uiSpace = UI_SPACE_NAMES[item.id] || "NEXUS UI SPACE";
-              // 🌐 Tachometre aktívne pre všetky ID uzly, deaktivované pre SYS uzly
-              const isEligibleForTacho = item.id.startsWith("ID");
-              // console.log(
-              //   `[SYS_LOG]: Detekcia Tachometra pre ${item.id}: ${isEligibleForTacho}`,
-              // );
-              const isList = viewMode === "LIST";
-
-              const tierData = getTierForNode(item.id);
-
-              const isLocked = !checkPermission(currentUser, tierData.level);
-
-              const handleCardClick = (e) => {
-                if (isLocked) {
-                  e.preventDefault();
-                  if (typeof SoundFX !== "undefined" && SoundFX.denied)
-                    SoundFX.denied();
-                  // Ak je to QUEST alebo nedostatočný TIER, spustíme Paywall / Login Modal
-                  if (typeof setShowUplink === "function") {
-                    setShowUplink(true);
-                  }
-                  return;
-                }
-                if (typeof SoundFX !== "undefined" && SoundFX.click)
-                  SoundFX.click();
-                navigateMatrix(item.url || `/${item.id}`);
-              };
-
-              let tooltipDesc = "Sémantický uzol pre správu tokov.";
-              if (
-                typeof DIMENSION_DESCRIPTIONS !== "undefined" &&
-                DIMENSION_DESCRIPTIONS[item.id]?.desc
-              ) {
-                tooltipDesc = DIMENSION_DESCRIPTIONS[item.id].desc;
-              } else if (FALLBACK_DESCRIPTIONS[item.id]) {
-                tooltipDesc = FALLBACK_DESCRIPTIONS[item.id];
-              }
-
-              // 2. Fallback pre SYS Nálepky (Badge), ak chýbajú v DIMENSION_TAGS
-              const dimTag = DIMENSION_TAGS[item.id] || {
-                short: item.id.replace(/[1-9]/g, ""), // Vyextrahuje iba prefix, napr. "SYS"
-                full: "System Module",
-                color: item.color || "#FF003C",
-              };
-              const cardImg = HOMEPAGE_CARD_IMAGES[item.id] || null;
-
-              return (
-                <div
-                  key={item.id}
-                  id={`nexus-home-${item.id}`} // 🚀 TOTO JE TVOJA DYNAMICKÁ KOTVA PRE VÝŤAH
-                  onClick={() => {
-                    if (SoundFX.click) SoundFX.click();
-
-                    // 3. 🌐 PRESMEROVACÍ PROTOKOL (Odstránené staré VIDEO_MENTORING)
-                    let targetUrl = item.id;
-                    if (item.id === "SYS01") targetUrl = "video_nodes";
-                    else if (item.id === "SYS02") targetUrl = "video_mentoring";
-                    else if (item.id === "SYS03")
-                      targetUrl = "nexus_img_gallery";
-                    else if (item.id === "SYS04")
-                      targetUrl = "nexus_video_gallery";
-                    else if (item.id === "SYS05") targetUrl = "sys05-directory";
-
-                    if (setActiveTab) setActiveTab(targetUrl);
-                    navigate(`/${targetUrl}`);
-                    window.scrollTo(0, 0); // 🛑 VYNÚTENÝ SCROLL NA VRCH
-                  }}
-                  onMouseEnter={() => {
-                    if (SoundFX.hover) SoundFX.hover();
-                  }}
-                  // 🏗️ ODOMKNUTIE KARIET: Všetky karty žijú. Majú hover efekty a plnú farbu, aj keď sú OFFLINE.
-                  className={`relative group border transition-all duration-500 cursor-pointer overflow-visible flex 
-                    ${
-                      isList
-                        ? "flex-row items-center p-5 rounded-xl justify-between min-h-[100px]"
-                        : "flex-col p-8 rounded-2xl min-h-[260px]"
-                    } 
-                    bg-[#0a0a0a] border-white/10 hover:border-white/30 hover:-translate-y-1 shadow-lg`}
-                  style={{ boxShadow: `0 0 20px ${item.color}05` }}
-                >
-                  {/* 🏷️ VIZUÁLNA NÁLEPKA (Badge) - Ponechané z-50 a overflow-visible pre presah */}
-                  <div
-                    className="absolute -top-3 -left-2 z-50 px-2 py-1 rounded-md text-[9px] font-black uppercase tracking-tighter shadow-xl border border-white/10 transition-transform group-hover:scale-110 cursor-help"
-                    style={{ backgroundColor: dimTag.color, color: "#000" }}
-                    title={dimTag.full}
-                  >
-                    {dimTag.short}
-                  </div>
-                  {/* Pozadie (Glow) */}
-                  {!isList && (
-                    <div
-                      className="absolute -right-10 -bottom-10 w-40 h-40 blur-[60px] rounded-full opacity-[0.05] group-hover:opacity-[0.15] transition-opacity duration-700 pointer-events-none"
-                      style={{
-                        backgroundColor: isOnline ? item.color : "#FF003C",
-                      }}
-                    />
-                  )}
-
-                  <div
-                    className={`flex justify-between items-start relative z-10 w-full ${isList ? "gap-6 items-center" : "mb-6"}`}
-                  >
-                    {/* 🖼️ LIST MÓD MINIATÚRA (Zobrazí sa v riadku pre kompaktný pohľad) */}
-                    {isList && cardImg && (
-                      <div className="w-12 h-12 md:w-14 md:h-14 rounded-lg overflow-hidden border border-white/10 shrink-0 bg-black/80 hidden sm:block relative">
-                        <img
-                          src={cardImg}
-                          alt={String(item.name || item.id)}
-                          loading="lazy"
-                          onError={(e) => {
-                            e.currentTarget.style.display = "none";
-                          }}
-                          className="w-full h-full object-cover filter brightness-90 group-hover:brightness-100 transition-all"
-                        />
-                      </div>
-                    )}
-
-                    {/* ⚡ FIX: text-left min-w-0 zaručuje, že ľavá strana karty bezpečne orezáva alebo škáluje obsah */}
-                    <div className="flex-1 pr-4 text-left min-w-0">
-                      {/* Dimenzia a Subdoména */}
-                      <span
-                        className="text-[10px] font-mono text-white/20 font-black tracking-widest block uppercase mb-1 cursor-help hover:text-white transition-colors truncate"
-                        title={`Dimenzia ${uiSpace}`}
-                      >
-                        {item.id}
-                      </span>
-
-                      {/* ⚡ FIX: Názov Sektora už nemá truncate. Používa whitespace-nowrap, aby ostal na jednom riadku. Vďaka 3-stĺpcovému gridu má kopu miesta. */}
-                      <h3
-                        className={`font-black uppercase italic tracking-tighter text-[17px] sm:text-lg md:text-xl lg:text-2xl whitespace-nowrap transition-all cursor-help ${isOnline ? "text-white group-hover:text-white" : "text-white/40"}`}
-                        title={`${item.name} | ${uiSpace}`}
-                      >
-                        {item.name}
-                      </h3>
-
-                      {/* Štítky a Tachometer (Grid Mód) */}
-                      {!isList && (
-                        <div className="flex items-center gap-3 mt-4 flex-nowrap hide-scroll pb-1">
-                          <div
-                            title="ÚROVEŇ/LEVEL OPERATORA"
-                            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border bg-white/5 cursor-help shadow-lg shrink-0 whitespace-nowrap"
-                            style={{
-                              borderColor: `${tierData.color}40`,
-                              backgroundColor: `${tierData.color}15`,
-                            }}
-                          >
-                            <Shield
-                              size={10}
-                              style={{ color: tierData.color }}
-                            />
-                            <span
-                              className="text-[8px] font-black uppercase tracking-widest"
-                              style={{ color: tierData.color }}
-                            >
-                              {tierData.level} ACCESS
-                            </span>
-                          </div>
-
-                          {isOnline && isEligibleForTacho && (
-                            <ContentTachometer
-                              dimensionId={item.id}
-                              currentNodes={getActualOnlineNodesCount(item.id)}
-                            />
-                          )}
-                        </div>
-                      )}
-                    </div>
-
-                    {isList && (
-                      <div className="flex-1 h-px bg-white/5 hidden md:block mx-4" />
-                    )}
-
-                    {/* Pravá strana: Status Signálka */}
-                    <div className="flex items-center gap-4 shrink-0">
-                      {isList && (
-                        <div
-                          title="ÚROVEŇ/LEVEL OPERATORA"
-                          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border bg-white/5 cursor-help shrink-0 whitespace-nowrap"
-                          style={{
-                            borderColor: `${tierData.color}40`,
-                            backgroundColor: `${tierData.color}15`,
-                          }}
-                        >
-                          <Shield size={10} style={{ color: tierData.color }} />
-                          <span
-                            className="text-[8px] font-black uppercase tracking-widest hidden sm:block"
-                            style={{ color: tierData.color }}
-                          >
-                            {tierData.level}
-                          </span>
-                        </div>
-                      )}
-                      {isList && isOnline && isEligibleForTacho && (
-                        <ContentTachometer
-                          dimensionId={item.id}
-                          currentNodes={getActualOnlineNodesCount(item.id)}
-                        />
-                      )}
-
-                      <div
-                        title={`Status ${isOnline ? "Online" : "Offline"}`}
-                        className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-black border border-white/5 cursor-help shadow-inner shrink-0 whitespace-nowrap"
-                      >
-                        <div
-                          className={`w-1.5 h-1.5 rounded-full animate-pulse ${isOnline ? "bg-[#39FF14] shadow-[0_0_8px_#39FF14]" : "bg-red-500 shadow-[0_0_8px_#ef4444]"}`}
-                        />
-                        <span
-                          className={`text-[8px] font-black uppercase tracking-widest ${isOnline ? "text-[#39FF14]" : "text-red-500"}`}
-                        >
-                          {isOnline ? "ON" : "OFF"}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* 🖼️ CYBER-BRUTALISM IMAGE BANNER (GRID MÓD) */}
-                  {!isList && cardImg && (
-                    <div className="relative w-full h-36 sm:h-40 my-3 rounded-xl overflow-hidden border border-white/10 bg-black/80 group/img shrink-0 shadow-inner">
-                      <img
-                        src={cardImg}
-                        alt={String(item.name || item.id)}
-                        loading="lazy"
-                        onError={(e) => {
-                          console.warn(
-                            `[IMG_FAIL]: Zlyhalo načítanie obrázka pre ${item.id}`,
-                          );
-                          e.currentTarget.style.display = "none";
-                        }}
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter brightness-90 group-hover:brightness-100"
-                      />
-                      {/* Spodný dymový gradient prepájajúci banner s telom karty */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-black/20 to-transparent opacity-85 pointer-events-none" />
-
-                      {/* Cyber Tag v rohu banneru */}
-                      <div
-                        className="absolute bottom-2 right-2 px-2 py-0.5 rounded text-[8px] font-mono font-black tracking-widest uppercase bg-black/80 border border-white/10 backdrop-blur-md shadow-lg"
-                        style={{ color: item.color || "#39FF14" }}
-                      >
-                        {item.id} // SEC
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Sémantický Popis Uzla a Adresa */}
-                  {!isList && (
-                    <div className="mt-auto pt-6 border-t border-white/5 relative z-10 flex flex-col justify-between gap-4">
-                      <p className="text-[10px] text-white/40 leading-relaxed font-sans tracking-wide line-clamp-3 group-hover:text-white/70 transition-colors">
-                        {tooltipDesc}
-                      </p>
-                      <div className="flex justify-between items-center w-full">
-                        {item.type === "VIDEO" ? (
-                          <div className="flex justify-between items-center w-full text-[8px] text-white/20 font-mono">
-                            <span className="tracking-widest">
-                              MULTIMEDIA_VAULT
-                            </span>{" "}
-                            <Terminal size={12} className="text-purple-400" />
-                          </div>
-                        ) : (
-                          <span
-                            title={item.url}
-                            className="text-[8px] font-mono text-white/30 tracking-widest lowercase truncate max-w-[80%] cursor-help hover:text-white transition-colors"
-                          >
-                            {item.url}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  )}
-                  {isList && (
-                    <div className="flex-1 hidden xl:block px-8">
-                      <p className="text-[10px] text-white/40 truncate font-sans">
-                        {tooltipDesc}
-                      </p>
-                    </div>
-                  )}
-
-                  {/* Laser línia zospodu */}
-                  {isOnline && (
-                    <div
-                      className="absolute bottom-0 left-0 w-full h-[2px] opacity-20 group-hover:opacity-100 transition-opacity duration-700"
-                      style={{
-                        backgroundColor: item.color,
-                        boxShadow: `0 0 15px ${item.color}`,
-                      }}
-                    />
-                  )}
-                </div>
-              );
-            })}
+            {/* ⚡ DELEGOVANÁ MATRICA KARIET */}
+            <HomePageGridCard
+              filteredItems={filteredItems}
+              viewMode={viewMode}
+              currentUser={currentUser}
+              getTierForNode={getTierForNode}
+              getActualOnlineNodesCount={getActualOnlineNodesCount}
+              navigateMatrix={navigateMatrix}
+              navigate={navigate}
+              setActiveTab={setActiveTab}
+              setShowUplink={setShowUplink}
+            />
           </div>
         )}
       </div>
-      {/* 🕸️ NEVIDITEĽNÁ MATRICA PRE BOTA (Zoberie všetky URL z Registra a donúti bota ich vyfotiť) */}
+
+      {/* ======================================================================== */}
+      {/* 📢 ADS SLOT 3: STICKY (Spodná Kotva / Pre-Footer Terminal)                */}
+      {/* Umiestnenie: Na samom spodku stránky, tesne nad globálnou pätou (Footer)  */}
+      {/* Konverzný cieľ: B2B/B2P Konverzia – 18 IT Služieb Agentúry Nexus Agency   */}
+      {/* ======================================================================== */}
+      <div className="w-full mt-16 mb-8">
+        <ADS slotKey="STICKY" />
+      </div>
+
+      {/* 🕸️ NEVIDITEĽNÁ MATRICA PRE BOTA */}
       {typeof SEO_REGISTRY !== "undefined" && (
         <div
           style={{ display: "none", visibility: "hidden" }}

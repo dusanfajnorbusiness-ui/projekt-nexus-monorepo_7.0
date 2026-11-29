@@ -672,3 +672,35 @@ export const canDownloadAssets = (userTier = "FREE") => {
   if (isQuestUser(userTier)) return false; // 🔒 ZÁKAZ STIAHNUTIA ZIP / SÚBOROV
   return true;
 };
+
+// ============================================================================
+// 📢 9. REKLAMNÝ ŠTÍT A ZOBRAZOVANIE REKLÁM (QUEST & FREE ONLY)
+// ============================================================================
+export const shouldShowAds = (userOrTier = "FREE") => {
+  // 1. Defenzívna kontrola: Quest/Hosť vidí reklamy VŽDY
+  if (isQuestUser(userOrTier)) return true;
+
+  // 2. Extrakcia tieru či už z objektu používateľa alebo priameho reťazca
+  const rawTier = typeof userOrTier === "object"
+    ? String(userOrTier?.tier || userOrTier?.role || "FREE")
+    : String(userOrTier || "FREE");
+
+  const cleanTier = rawTier.toUpperCase().trim();
+  const rank = TIER_RANKS[cleanTier] ?? 1;
+
+  // 3. Reklamy vidí LEN Rank 0 (QUEST) a Rank 1 (FREE / FREEMIUM)
+  // Všetky platené hodnosti (PROMIUM rank 2+, OMEGAMIUM rank 3+, MASTER rank 6+) vracajú false
+  const showAds = rank <= 1;
+
+  // Diagnostická sonda
+  if (typeof window !== "undefined" && window.__NEXUS_DEBUG__) {
+    console.log(`[V20_ADS_GATE] Target: ${cleanTier} | Rank: ${rank} | ShowAds: ${showAds}`);
+  }
+
+  return showAds;
+};
+
+export const hasAdBlock = (userOrTier = "FREE") => {
+  // Platiaci operátor má Ad-Block aktívny, keď sa reklamy nezobrazujú
+  return !shouldShowAds(userOrTier);
+};

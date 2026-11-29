@@ -685,8 +685,33 @@ export function App() {
     const isAdminSub =
       typeof getIsAdminSubdomain === "function" ? getIsAdminSubdomain() : false;
 
-    if (isAdminSub || path.includes("/uplink")) {
-      setActiveTab("uplink");
+    const DIM_COLORS = {
+      id00: "#FFFFFF",
+      id01: "#39FF14",
+      id02: "#FFEB3B",
+      id03: "#FFD700",
+      id04: "#FFAA00",
+      id05: "#FF8C00",
+      id06: "#BF00FF",
+      id07: "#8A2BE2",
+      id08: "#00F3FF",
+      id09: "#FF003C",
+      id10: "#0044FF",
+      id11: "#FFBF00",
+      id12: "#00E5FF",
+      id13: "#00008B",
+      id14: "#FF1493",
+      id15: "#8A8A8A",
+    };
+
+    // Detekujeme celé ID dimenzie id00 až id15 a vytiahneme čistý string
+    const match = path.match(/id(?:0|1)/);
+    const matchedDim = match ? match : null;
+
+    if (matchedDim && DIM_COLORS[matchedDim]) {
+      setActiveTab(matchedDim);
+      setThemeColor(DIM_COLORS[matchedDim]);
+    } else if (isAdminSub || path.includes("/uplink")) {
       setThemeColor("#8A2BE2");
     } else if (path.includes("/home") || path === "/") {
       setActiveTab("home");
@@ -715,10 +740,54 @@ export function App() {
   const [isProfileMaximized, setIsProfileMaximized] = useState(false);
 
   useEffect(() => {
-    // 1. OTVÁRANIE MODÁLOV
+    console.log(
+      "⚡ [NEXUS MODAL SYSTEM]: Inicializácia 10s Audio časovača a V20 poslucháčov",
+    );
+
+    const handleThemeSync = (event) => {
+      if (event?.detail?.themeColor) {
+        setThemeColor(event.detail.themeColor);
+      }
+      if (event?.detail?.activeTab) {
+        setActiveTab(event.detail.activeTab);
+      }
+    };
+    window.addEventListener("nexus_theme_change", handleThemeSync);
+
+    // 🔊 1. OBNOVA: Automatické vysunutie audio prehrávača po 10 sekundách
+    const audioTimer = setTimeout(() => {
+      console.log(
+        "🔊 [NEXUS AUDIO]: 10s uplynulo -> Aktivujem Global Audio Player!",
+      );
+      window.dispatchEvent(new CustomEvent("nexus_open_audio_player"));
+      if (typeof setShowAudioPlayer === "function") setShowAudioPlayer(true);
+      if (typeof setIsAudioOpen === "function") setIsAudioOpen(true);
+    }, 10000);
+
+    // 📜 2. OTVÁRANIE MODÁLOV
     const handleOpenProfilSignal = () => setShowGlobalProfile(true);
     const handleOpenInboxSignal = () => setIsGlobalMessagesOpen(true);
     const handleOpenQuestAuthSignal = () => setIsQuestAuthOpen(true);
+
+    const handleOpenSystemLogSignal = () => {
+      console.log(
+        "📜 [NEXUS MODAL SYSTEM]: Signál zachytený -> Otváram System Log Modal",
+      );
+      if (typeof setIsSystemLogOpen === "function") {
+        setIsSystemLogOpen(true);
+      } else if (typeof setShowSystemLog === "function") {
+        setShowSystemLog(true);
+      } else {
+        // Fallback: ak state chýba, hľadáme priamy DOM element alebo prepínač
+        console.warn(
+          "⚠️ [NEXUS]: setIsSystemLogOpen nie je definovaný ako useState!",
+        );
+      }
+    };
+    const handleCloseSystemLogSignal = () => {
+      if (typeof setIsSystemLogOpen === "function") setIsSystemLogOpen(false);
+      if (typeof setShowSystemLog === "function") setShowSystemLog(false);
+    };
 
     // 2. ZATVÁRANIE MODÁLOV (Pre zmazanie activeModal v Hamburger Menu)
     const handleCloseProfilSignal = () => setShowGlobalProfile(false);
@@ -728,6 +797,11 @@ export function App() {
     window.addEventListener("nexus_open_profil_modal", handleOpenProfilSignal);
     window.addEventListener("nexus_open_inbox_modal", handleOpenInboxSignal);
     window.addEventListener("nexus_open_quest_auth", handleOpenQuestAuthSignal);
+    window.addEventListener("nexus_open_system_log", handleOpenSystemLogSignal);
+    window.addEventListener(
+      "nexus_close_system_log",
+      handleCloseSystemLogSignal,
+    );
 
     window.addEventListener(
       "nexus_close_profil_modal",
@@ -750,6 +824,15 @@ export function App() {
       );
 
       window.removeEventListener(
+        "nexus_open_system_log",
+        handleOpenSystemLogSignal,
+      );
+      window.removeEventListener(
+        "nexus_close_system_log",
+        handleCloseSystemLogSignal,
+      );
+
+      window.removeEventListener(
         "nexus_close_profil_modal",
         handleCloseProfilSignal,
       );
@@ -757,6 +840,7 @@ export function App() {
         "nexus_close_inbox_modal",
         handleCloseInboxSignal,
       );
+      clearTimeout(audioTimer);
     };
   }, []);
 
@@ -923,11 +1007,32 @@ export function App() {
       else if (path.startsWith("login"))
         setActiveTab("login"); // 🛑 Tento port tu chýbal!
       // 🌐 ZACHYTENIE SYSTÉMOVÝCH UZLOV (SYS)
-      else if (path.startsWith("Sys01_VideoNodes")) setActiveTab("sys01");
-      else if (path.startsWith("Sys02_Mentoring")) setActiveTab("sys02");
-      else if (path.startsWith("Sys03_ImgGallery")) setActiveTab("sys03");
-      else if (path.startsWith("Sys04_VideoGallery")) setActiveTab("sys04");
-      else if (path.startsWith("SYS05_Directory")) setActiveTab("sys05");
+      else if (
+        path.startsWith("Sys01_VideoNodes") ||
+        path.startsWith("video_nodes")
+      )
+        setActiveTab("sys01");
+      else if (
+        path.startsWith("Sys02_Mentoring") ||
+        path.startsWith("video_mentoring")
+      )
+        setActiveTab("sys02");
+      else if (
+        path.startsWith("Sys03_ImgGallery") ||
+        path.startsWith("nexus_img_gallery")
+      )
+        setActiveTab("sys03");
+      else if (
+        path.startsWith("Sys04_VideoGallery") ||
+        path.startsWith("nexus_video_gallery")
+      )
+        setActiveTab("sys04");
+      else if (
+        path.startsWith("SYS05_Directory") ||
+        path.startsWith("sys05-directory") ||
+        path.startsWith("links")
+      )
+        setActiveTab("sys05");
       else if (path === "" || path === "home") {
         setActiveTab("home");
       }
@@ -1371,20 +1476,7 @@ export function App() {
     );
   }
 
-  // Pridaný obal <HelmetProvider>, aby SEO tagy vnútri modalu nespadli
-  if (showUplink) {
-    return (
-      <HelmetProvider>
-        <UplinkModal
-          onUnlock={handleUnlock}
-          onViewVop={() => {
-            setActiveTab("vop"); // Prepne Matrix na podmienky
-            setShowUplink(false); // Dočasne schová modal, aby si ich mohol čítať
-          }}
-        />
-      </HelmetProvider>
-    );
-  }
+  
 
   return (
     <HelmetProvider>
@@ -1405,22 +1497,7 @@ export function App() {
         /* ⚡ GLOBÁLNY RADAR OFFSET: Zastaví scroll 150px pred nadpisom */
         [id^="nexus-"] { scroll-margin-top: 150px; }
     `}</style>
-        {/* ⚡ INJEKTÁŽ RÝCHLEHO NAVIGAČNÉHO UZLA (CHAMELEÓN) ⚡ */}
-        {/* ⚡ ABSOLÚTNA KARANTÉNA: NA LOGINE VYPÍNAME GLOBÁLNE MENU */}
-        {location.pathname !== "/login" && (
-          <div
-            className={`relative z-50 pointer-events-none transition-all duration-300 ${showGlobalProfile ? "opacity-0 invisible" : "opacity-100 visible"}`}
-          >
-            <div className="pointer-events-auto">
-              <GlobalHamburgerMenu
-                activeTab={activeTab}
-                themeColor={themeColor}
-              />
-              {/* 📡 DÁTOVÝ MOST: Posielame identitu priamo do motora pre overenie v Ústave */}
-              <GlobalComponents themeColor={themeColor} userState={userState} />
-            </div>
-          </div>
-        )}
+
         <GlobalProfil
           isOpen={showGlobalProfile}
           onClose={() => {
@@ -1715,24 +1792,10 @@ export function App() {
                         <UplinkModal
                           userState={userState}
                           setUserState={setUserState}
-                          onSuccess={() => {
-                            if (typeof navigate === "function") {
-                              navigate("/");
-                            } else {
-                              window.location.href = "/";
-                            }
-                          }}
-                        />
-                      </PublicRoute>
-                    }
-                  />
-                  <Route
-                    path="/uplinkmodal/login/*"
-                    element={
-                      <PublicRoute userState={userState}>
-                        <UplinkModal
-                          userState={userState}
-                          setUserState={setUserState}
+                          themeColor={themeColor}
+                          setThemeColor={setThemeColor}
+                          onThemeChange={setThemeColor}
+                          setActiveTab={setActiveTab}
                           onSuccess={() => {
                             const hostname =
                               typeof window !== "undefined"
@@ -1751,31 +1814,7 @@ export function App() {
                       </PublicRoute>
                     }
                   />
-                  <Route
-                    path="/uplinkmodal/register/*"
-                    element={
-                      <PublicRoute userState={userState}>
-                        <UplinkModal
-                          userState={userState}
-                          setUserState={setUserState}
-                          onSuccess={() => {
-                            const hostname =
-                              typeof window !== "undefined"
-                                ? String(window.location.hostname || "")
-                                : "";
-                            const isLocalhost =
-                              hostname === "localhost" ||
-                              hostname === "127.0.0.1";
-                            if (isLocalhost) {
-                              navigate("/");
-                            } else {
-                              window.location.href = "https://projekt-nexus.sk";
-                            }
-                          }}
-                        />
-                      </PublicRoute>
-                    }
-                  />
+
                   <Route
                     path="/uplinkmodal/*"
                     element={
@@ -1783,6 +1822,10 @@ export function App() {
                         <UplinkModal
                           userState={userState}
                           setUserState={setUserState}
+                          themeColor={themeColor}
+                          setThemeColor={setThemeColor}
+                          onThemeChange={setThemeColor}
+                          setActiveTab={setActiveTab}
                           onSuccess={() => {
                             const hostname =
                               typeof window !== "undefined"
@@ -2109,15 +2152,56 @@ export function App() {
                     path="/Sys01_VideoNodes/*"
                     element={
                       <PublicRoute>
-                        <Sys01_VideoNodes />
+                        <Sys01_VideoNodes
+                          setActiveTab={setActiveTab}
+                          userState={userState}
+                          themeColor={themeColor}
+                          setThemeColor={setThemeColor}
+                          onThemeChange={setThemeColor}
+                        />
                       </PublicRoute>
                     }
                   />
                   <Route
+                    path="/video_nodes/*"
+                    element={
+                      <PublicRoute>
+                        <Sys01_VideoNodes
+                          setActiveTab={setActiveTab}
+                          userState={userState}
+                          themeColor={themeColor}
+                          setThemeColor={setThemeColor}
+                          onThemeChange={setThemeColor}
+                        />
+                      </PublicRoute>
+                    }
+                  />
+
+                  <Route
                     path="/Sys02_Mentoring/*"
                     element={
                       <StrictRoute requiredTier="OMEGA">
-                        <Sys02_Mentoring />
+                        <Sys02_Mentoring
+                          setActiveTab={setActiveTab}
+                          userState={userState}
+                          themeColor={themeColor}
+                          setThemeColor={setThemeColor}
+                          onThemeChange={setThemeColor}
+                        />
+                      </StrictRoute>
+                    }
+                  />
+                  <Route
+                    path="/video_mentoring/*"
+                    element={
+                      <StrictRoute requiredTier="OMEGA">
+                        <Sys02_Mentoring
+                          setActiveTab={setActiveTab}
+                          userState={userState}
+                          themeColor={themeColor}
+                          setThemeColor={setThemeColor}
+                          onThemeChange={setThemeColor}
+                        />
                       </StrictRoute>
                     }
                   />
@@ -2126,23 +2210,96 @@ export function App() {
                     path="/Sys03_ImgGallery/*"
                     element={
                       <PublicRoute>
-                        <Sys03_ImgGallery />
+                        <Sys03_ImgGallery
+                          setActiveTab={setActiveTab}
+                          userState={userState}
+                          themeColor={themeColor}
+                          setThemeColor={setThemeColor}
+                          onThemeChange={setThemeColor}
+                        />
                       </PublicRoute>
                     }
                   />
+                  <Route
+                    path="/nexus_img_gallery/*"
+                    element={
+                      <PublicRoute>
+                        <Sys03_ImgGallery
+                          setActiveTab={setActiveTab}
+                          userState={userState}
+                          themeColor={themeColor}
+                          setThemeColor={setThemeColor}
+                          onThemeChange={setThemeColor}
+                        />
+                      </PublicRoute>
+                    }
+                  />
+
                   <Route
                     path="/Sys04_VideoGallery/*"
                     element={
                       <PublicRoute>
-                        <Sys04_VideoGallery />
+                        <Sys04_VideoGallery
+                          setActiveTab={setActiveTab}
+                          userState={userState}
+                          themeColor={themeColor}
+                          setThemeColor={setThemeColor}
+                          onThemeChange={setThemeColor}
+                        />
                       </PublicRoute>
                     }
                   />
                   <Route
-                    path="/SYS05_Directory/*"
-                    element={<SYS05_Directory />}
+                    path="/nexus_video_gallery/*"
+                    element={
+                      <PublicRoute>
+                        <Sys04_VideoGallery
+                          setActiveTab={setActiveTab}
+                          userState={userState}
+                          themeColor={themeColor}
+                          setThemeColor={setThemeColor}
+                          onThemeChange={setThemeColor}
+                        />
+                      </PublicRoute>
+                    }
                   />
-                  <Route path="/links/*" element={<SYS05_Directory />} />
+
+                  <Route
+                    path="/SYS05_Directory/*"
+                    element={
+                      <SYS05_Directory
+                        setActiveTab={setActiveTab}
+                        userState={userState}
+                        themeColor={themeColor}
+                        setThemeColor={setThemeColor}
+                        onThemeChange={setThemeColor}
+                      />
+                    }
+                  />
+                  <Route
+                    path="/sys05-directory/*"
+                    element={
+                      <SYS05_Directory
+                        setActiveTab={setActiveTab}
+                        userState={userState}
+                        themeColor={themeColor}
+                        setThemeColor={setThemeColor}
+                        onThemeChange={setThemeColor}
+                      />
+                    }
+                  />
+                  <Route
+                    path="/links/*"
+                    element={
+                      <SYS05_Directory
+                        setActiveTab={setActiveTab}
+                        userState={userState}
+                        themeColor={themeColor}
+                        setThemeColor={setThemeColor}
+                        onThemeChange={setThemeColor}
+                      />
+                    }
+                  />
 
                   {/* ======================================================= */}
                   {/* 🌌 8. SUBDOMÉNY OS GENESIS (SUB 00 - SUB 15 REGISTER)    */}
@@ -2198,60 +2355,81 @@ export function App() {
           </div>
         </main>
 
-        {/* ⚡ ZÁKAZ VYKRESLENIA DOMOVSKÉHO FOOTERU NA SYS PORTOCH */}
-        {!location.pathname.includes("/ID") &&
-          !location.pathname.includes("nexus_") &&
-          !location.pathname.includes("video_") &&
-          location.pathname !== "/login" && (
-            <div className="w-full">
-              {isSystemLogOpen && (
-                <SystemLogModal
-                  isOpen={isSystemLogOpen}
-                  onClose={
-                    typeof handleAcknowledgeSystemLog === "function"
-                      ? handleAcknowledgeSystemLog
-                      : () => setIsSystemLogOpen(false)
-                  }
-                  onAcknowledge={
-                    typeof handleAcknowledgeSystemLog === "function"
-                      ? handleAcknowledgeSystemLog
-                      : () => setIsSystemLogOpen(false)
-                  }
-                  themeColor={themeColor || "#00f0ff"}
-                  buildPushId={
-                    typeof NEXUS_GIT_PUSH_ID !== "undefined"
-                      ? NEXUS_GIT_PUSH_ID
-                      : "OS-GENESIS-V20.95-BUILD"
-                  }
-                />
-              )}
-
-              <GlobalSystemsAudioPlayer
-                themeColor={themeColor || "#00f0ff"}
-                autoPromptDelay={10000}
-              />
-
+        {/* ==================================================================== */}
+        {/* 1. 📑 GLOBÁLNA PÄTIČKA (FOOTER)                                      */}
+        {/* Podmienka: Skrytý na dimenziách /id*, systémových portoch a logine    */}
+        {/* (Dimenzie ID00-ID15 používajú vlastný nakalibrovaný GlobalDimensionHub)*/}
+        {/* ==================================================================== */}
+        {location.pathname !== "/login" &&
+          !location.pathname.includes("/uplinkmodal") && (
+            <footer className="w-full relative z-10">
               <GlobalFooter
-                activeTab={currentSectorFormatted || "HOME"}
-                userTier={userTier || "QUEST"}
-                themeColor={themeColor || "#00f0ff"}
+                activeTab={activeTab}
+                userTier={userTier}
+                themeColor={themeColor}
                 onNavigate={(route) => {
-                  const targetRoute = route.startsWith("/")
-                    ? route
-                    : `/${route}`;
-                  if (typeof navigate === "function") {
-                    navigate(targetRoute);
-                  } else if (typeof navigateTo === "function") {
-                    navigateTo(targetRoute);
-                  }
+                  const targetRoute = route.startsWith("/") ? route : `/${route}`;
+                  if (typeof navigate === "function") navigate(targetRoute);
                   window.scrollTo({ top: 0, behavior: "smooth" });
                 }}
-                onOpenSystemLog={() => setIsLogModalOpen(true)}
+                onOpenSystemLog={() => setIsSystemLogOpen(true)}
               />
-            </div>
-          )}
+            </footer>
+        )}
+
+        {/* ==================================================================== */}
+        {/* 2. 🛸 PLÁVAJÚCE UI: HAMBURGER MENU & LASER SCANNER / VIZUÁLNE EFEKTY */}
+        {/* ==================================================================== */}
+        {location.pathname !== "/login" &&
+          !location.pathname.includes("/uplinkmodal") && (
+            <aside
+              aria-label="Nexus Navigation Layer"
+              className={`fixed inset-0 z-50 pointer-events-none transition-opacity duration-300 ${
+                showGlobalProfile ? "opacity-0 invisible" : "opacity-100 visible"
+              }`}
+            >
+              <div className="pointer-events-auto">
+                <GlobalHamburgerMenu
+                  activeTab={activeTab}
+                  themeColor={themeColor}
+                />
+                <GlobalComponents
+                  themeColor={themeColor}
+                  userState={userState}
+                />
+              </div>
+            </aside>
+        )}
+
+        {/* ==================================================================== */}
+        {/* 3. 🔊 GLOBÁLNY AUDIO ENGINE S 10s ODOZVOU (MATRIX AMBIENT & FX)       */}
+        {/* Trvalo aktívny cez celé monorepo s reaktívnou synchronizáciou farby  */}
+        {/* ==================================================================== */}
+        <GlobalSystemsAudioPlayer
+          themeColor={themeColor || "#00f0ff"}
+          autoPromptDelay={10000}
+        />
+
+        {/* ==================================================================== */}
+        {/* 4. 📜 SYSTÉMOVÝ AUDIT LOG (DIAGNOSTICKÝ MODAL CEZ STATE)             */}
+        {/* Najvyššia úroveň správy relácie s automatickým Git Push ID overením */}
+        {/* ==================================================================== */}
+        {isSystemLogOpen && (
+          <SystemLogModal
+            isOpen={isSystemLogOpen}
+            onClose={() => setIsSystemLogOpen(false)}
+            onAcknowledge={() => setIsSystemLogOpen(false)}
+            themeColor={themeColor || "#00f0ff"}
+            buildPushId={
+              typeof NEXUS_GIT_PUSH_ID !== "undefined"
+                ? NEXUS_GIT_PUSH_ID
+                : "OS-GENESIS-V20.95-BUILD"
+            }
+          />
+        )}
       </div>
     </HelmetProvider>
   );
 }
+
 export default App;

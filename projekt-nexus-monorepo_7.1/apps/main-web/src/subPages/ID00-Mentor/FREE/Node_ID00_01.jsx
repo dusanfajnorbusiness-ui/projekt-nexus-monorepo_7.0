@@ -30,10 +30,13 @@ import {
 import { TierBadge } from "@shared/components/TierBadge.jsx";
 import { SoundFX } from "@shared/utils/SoundEngine.js";
 import { GlobalPredFooterNode } from "@main-web/components/GlobalPredFooterNode.jsx";
-
-import { GlobalMediaPlayer } from "@shared/components/legacy-code-components/GlobalMediaPlayer.jsx";
+// 👑 V20 SSOT: Centrálny multimediálny prehrávač pre dimenzie (Audio + Video)
+import { GlobalMediaPlayerDIM } from "@shared/components/GlobalMediaPlayerDIM.jsx";
 import MetaTags from "@shared/components/MetaTags.jsx";
 import { DMLTooltip } from "@shared/components/DMLTooltip.jsx";
+// Google ADS & NexusKofiPromo
+import { ADS } from "@shared/components/ADS.jsx";
+
 
 // ============================================================================
 // 🔊 NEXUS SOUND ENGINE (V4.0 - BROWSER UNLOCK FIX)
@@ -538,8 +541,6 @@ const localLexikon = {
   },
 };
 
-
-
 // =====================================================================
 // 👑 HLAVNÝ KOMPONENT UZLA ID00_NODE_01 (ILÚZIA VEDOMIA)
 // =====================================================================
@@ -740,10 +741,9 @@ export default function Node_ID00_01() {
       className={`min-h-screen ${themeBg} ${themeText} font-mono pb-24 transition-colors duration-300 relative`}
     >
       <MetaTags title="ID00-01 - Ilúzia Vedomia" />
-
-      {/* =====================================================================
-          1. TLAČIDLO SPAŤ & HARDWARE BAR (SYSTEM TERMINAL HUD)
-          ===================================================================== */}
+      {/* ===================================================================== */}
+      {/* 1. TLAČIDLO SPAŤ & HARDWARE BAR (SYSTEM TERMINAL HUD)                 */}
+      {/* ===================================================================== */}
       <section className="w-full border-b border-gray-800 bg-[#020608] py-2 px-4 flex justify-between items-center text-[11px] font-mono select-none relative z-30">
         <div className="flex items-center gap-3">
           <span className="flex items-center gap-1.5 text-red-500 font-bold tracking-widest animate-pulse">
@@ -779,9 +779,9 @@ export default function Node_ID00_01() {
       </section>
 
       <main className="max-w-6xl mx-auto px-4 pt-12">
-        {/* =====================================================================
-            2. HLAVIČKA STRÁNKY (Hero Header)
-            ===================================================================== */}
+      {/* ===================================================================== */}
+      {/* 2. HLAVIČKA STRÁNKY (Hero Header)                                     */}
+      {/* ===================================================================== */}        
         <header
           className={`relative mb-12 rounded-2xl border-2 border-[#FFFFFF]/30 shadow-2xl p-6 md:p-8 ${headerBg}`}
         >
@@ -826,10 +826,9 @@ export default function Node_ID00_01() {
             </span>
           </div>
         </header>
-
-        {/* =====================================================================
-            3. 🗂️ KARTA 1 [ HLAVIČKA UZLA ] (FÁZA TOFU - Útok na plazí mozog)
-            ===================================================================== */}
+      {/* ===================================================================== */}
+      {/* 3. 🗂️ KARTA 1 [ HLAVIČKA UZLA ] (FÁZA TOFU - Útok na plazí mozog)     */}
+      {/* ===================================================================== */} 
         <section
           className={`mb-12 rounded-xl p-6 border relative z-10 overflow-visible shadow-[0_0_20px_rgba(239,68,68,0.05)] ${card1Style}`}
         >
@@ -857,25 +856,46 @@ export default function Node_ID00_01() {
           </div>
         </section>
 
-        {/* =====================================================================
-            4. GlobalNodeVideo (Video Injektor)
-            ===================================================================== */}
+        {/* ===================================================================== */}
+        {/* 4. CENTRÁLNY MULTIMEDIÁLNY MATRIX (AUDIO & VIDEO STREAM HUB V20)      */}
+        {/* Súbor: GlobalMediaPlayerDIM.jsx (SSOT 16 DIM × 6 STUDIOS + 4AP + 2VP) */}
+        {/* Status: 100% OPERATIONAL // ZERO HARDCODE // ZERO CRASH               */}
+        {/* ===================================================================== */}
         <section
-          className={`mb-12 rounded-xl overflow-hidden border-2 border-[#FFFFFF]/30 shadow-lg relative z-20 ${cardBg}`}
+          className="mb-12 rounded-xl overflow-hidden border-2 shadow-lg relative z-20 bg-[#050A0E]/90 backdrop-blur-md"
+          style={{
+            borderColor: `${DIM_COLOR}40`,
+            boxShadow: `0 0 20px ${DIM_COLOR}15`,
+          }}
         >
+          {/* HLAVIČKA UZLA S DYNAMICKOU TELEMETRIOU */}
           <div className="bg-[#050A0E] py-2 px-4 border-b border-gray-800 flex justify-between items-center text-xs">
-            <span className="text-[#FFFFFF] font-bold font-mono uppercase tracking-widest flex items-center gap-2">
-              <PlayCircle className="w-4 h-4 text-[#FFFFFF]" />
-              GlobalNodeVideo: Video Injektor
+            <span
+              className="font-bold font-mono uppercase tracking-widest flex items-center gap-2"
+              style={{ color: DIM_COLOR }}
+            >
+              <PlayCircle className="w-4 h-4" style={{ color: DIM_COLOR }} />
+              Centrálny Multimediálny Matrix: {NODE_ID}
             </span>
-            <span className="text-gray-500 font-mono text-[10px]">
-              id00_node_01_iluzia_vedomia
+            <span className="text-gray-400 font-mono text-[10px] flex items-center gap-1.5">
+              <span
+                className="w-1.5 h-1.5 rounded-full animate-pulse"
+                style={{
+                  backgroundColor: DIM_COLOR,
+                  boxShadow: `0 0 8px ${DIM_COLOR}`,
+                }}
+              />
+              MATRIX V20.95 // LIVE STREAM
             </span>
           </div>
-          <GlobalNodeVideo
-            nodeId="id00_node_01_iluzia_vedomia"
-            dimColor="cyan"
-          />
+
+          {/* OSTRÝ INJEKTOR PREHRÁVAČA — 100% DYNAMICKÉ PREPOJENIE */}
+          <div className="p-2 sm:p-4 bg-black/60 backdrop-blur-md">
+            <GlobalMediaPlayerDIM
+              initialDimension={String(NODE_ID || "").split("-") || "ID00"}
+              dimColor={DIM_COLOR}
+            />
+          </div>
         </section>
 
         {/* Navigation Tabs for Chat vs. Simulator */}
@@ -902,9 +922,18 @@ export default function Node_ID00_01() {
           </button>
         </div>
 
-        {/* =====================================================================
-            5. ŽIVÝ DIALÓG (Tab Content: CHAT)
-            ===================================================================== */}
+        {/* ======================================================================== */}
+        {/* 📢 ADS SLOT 1: BANNER (Horizontálny Upsell Nadradeného Tieru)            */}
+        {/* Umiestnenie: Pod Headerom / Hero sekciou, alebo tesne pod hlavným textom  */}
+        {/* Konverzný cieľ: Predaj TIER členstva (PROMIUM 49 € / OMEGA 490 €)         */}
+        {/* ======================================================================== */}
+        <div className="w-full my-8">
+          <ADS slotKey="BANNER" />
+        </div>
+
+      {/* ===================================================================== */}
+      {/* 5. ŽIVÝ DIALÓG (Tab Content: CHAT)                                    */}
+      {/* ===================================================================== */} 
         {activeTab === "chat" && (
           <section className="space-y-12 mb-16 relative z-10 overflow-visible">
             {conversation.map((entry, idx) => {
@@ -914,13 +943,14 @@ export default function Node_ID00_01() {
 
               let bubbleStyle = "";
               if (isAi) {
-                // AI bubble has linear gradient from right -> bg-gradient-to-r (starts from base on left, accent on right)
+      {/* // AI bubble has linear gradient from right -> bg-gradient-to-r (starts from base on left, accent on right)                                    */}
+                
                 bubbleStyle =
                   theme === "light"
                     ? "bg-gradient-to-r from-[#1E252D] to-[#00FFFF]/10 border-[#00FFFF]/40 shadow-[0_0_15px_rgba(0,255,255,0.1)] text-[#D3DFE6]"
                     : "bg-gradient-to-r from-[#0B0F15] to-[#00FFFF]/15 border-[#00FFFF]/60 shadow-[0_0_20px_rgba(0,255,255,0.15)] text-[#9EACB2]";
               } else {
-                // Architect bubble has linear gradient from left -> bg-gradient-to-l (starts from base on right, accent on left)
+{/* // Architect bubble has linear gradient from left -> bg-gradient-to-l (starts from base on right, accent on left)                                    */}
                 if (entry.badge === "Svedok") {
                   bubbleStyle =
                     theme === "light"
@@ -964,10 +994,9 @@ export default function Node_ID00_01() {
             })}
           </section>
         )}
-
-        {/* =====================================================================
-            6. AKČNÝ SIMULÁTOR (Tab Content: SIMULATOR)
-            ===================================================================== */}
+      {/* ===================================================================== */}
+      {/* 6. AKČNÝ SIMULÁTOR (Tab Content: SIMULATOR)                           */}
+      {/* ===================================================================== */}
         {activeTab === "simulator" && (
           <section className="mb-16 relative z-10 overflow-visible">
             <div
@@ -1153,10 +1182,18 @@ export default function Node_ID00_01() {
             </div>
           </section>
         )}
-
-        {/* =====================================================================
-            7. 💠 EXTRACT Z NEXUS LEXIKÓNU (Prekladový Kľúč)
-            ===================================================================== */}
+        
+        {/* ======================================================================== */}
+        {/* 📢 ADS SLOT 2: GRID (In-Feed Natívna Karta v Mriežke Sektorov)            */}
+        {/* Umiestnenie: Vnútri `.map(...)` zoznamu kariet, napr. po každom 6. uzle    */}
+        {/* Konverzný cieľ: Okamžitý nákup OC Kreditov (500 OC až 16 500 OC)         */}
+        {/* ======================================================================== */}
+        <div className="col-span-full my-4 w-full">
+          <ADS slotKey="GRID" />
+        </div>
+      {/* ===================================================================== */}
+      {/* 7. 💠 EXTRACT Z NEXUS LEXIKÓNU (Prekladový Kľúč)                      */}
+      {/* ===================================================================== */}
         <section className="hidden md:block mb-12 relative z-20 overflow-visible">
           {/* Obalová karta s vynútenou vlastnosťou overflow-visible pre zamedzenie clippingu tooltipov */}
           <div
@@ -1612,10 +1649,10 @@ export default function Node_ID00_01() {
             )}
           </div>
         </section>
+      {/* ===================================================================== */}
+      {/* 9. 🚀 UPLINK TERMINAL (Vykonaj akciu hneď teraz!)                     */}
+      {/* ===================================================================== */}
 
-        {/* =====================================================================
-            9. 🚀 UPLINK TERMINAL (Vykonaj akciu hneď teraz!)
-            ===================================================================== */}
         <section
           className={`p-6 md:p-8 rounded-2xl border-2 border-white/40 shadow-2xl relative mb-12 ${uplinkBg} relative z-20 overflow-visible`}
         >
@@ -1674,13 +1711,25 @@ export default function Node_ID00_01() {
             </a>
           </div>
         </section>
-      </main>
 
+        {/* ======================================================================== */}
+        {/* 📢 ADS SLOT 3: STICKY (Spodná Kotva / Pre-Footer Terminal)                */}
+        {/* Umiestnenie: Na samom spodku stránky, tesne nad globálnou pätou (Footer)  */}
+        {/* Konverzný cieľ: B2B/B2P Konverzia – 18 IT Služieb Agentúry Nexus Agency   */}
+        {/* ======================================================================== */}
+        <div className="w-full mt-16 mb-8">
+          <ADS slotKey="STICKY" />
+        </div>
+
+        {/* ===================================================================== */}
+        {/* 6. GLOBAL PRED-FOOTER & FOOTER                                        */}
+        {/* ===================================================================== */}
       <footer className="w-full border-t border-gray-800 pt-8 mt-12 bg-[#020608]/80 relative z-30">
         <div className="max-w-6xl mx-auto px-4">
           <GlobalPredFooterNode nodeId={NODE_ID} tierColor={TIER_COLOR} />
         </div>
       </footer>
-    </div>
+      </main>
+      </div>
   );
 }

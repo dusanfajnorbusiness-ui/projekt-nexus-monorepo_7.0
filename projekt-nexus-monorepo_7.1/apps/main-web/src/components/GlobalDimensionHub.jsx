@@ -2,15 +2,16 @@ import { GlobalOfflineNode } from "@main-web/components/GlobalOfflineNode.jsx";
 import nodeStats from "@main-web/data/nodeStats.json";
 // import MetaTags from "./MetaTags";
 // import { GlobalComponents } from "@shared/components/GlobalComponents.jsx";
-import { GlobalFooter } from "@shared/components/GlobalFooter.jsx";
+// import { GlobalFooter } from "@shared/components/GlobalFooter.jsx";
 import { GlobalHamburgerMenu } from "@shared/components/GlobalHamburgerMenu.jsx";
+import { ADS } from "@shared/components/ADS.jsx";
 
 // ============================================================================
 // ⚠️ IMPORTY (ZAKOMENTOVANÉ PRE STABILITU CANVAS NÁHĽADU) ⚠️
 // ARCHITEKT: PRED NASADENÍM ODKOMENTUJ TIETO ORIGINÁLY A ZMAŽ MOCK BLOK:
 // ============================================================================
 
-import { NODE_STATUS_REGISTRY } from "@shared/data/NodeStatusRegistry.js";
+import { NODE_STATUS_REGISTRY } from "@main-web/data/NodeStatusRegistry.js";
 import { SoundFX } from "@shared/utils/SoundEngine.js";
 import GlobalPaywallModal from "@shop/components/GlobalPaywallModal.jsx";
 import {
@@ -32,8 +33,6 @@ import {
 } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
-
-
 
 // 🛡️ LOKÁLNA MATICA TIERov
 const TIER_VALUES = {
@@ -261,6 +260,22 @@ export const GlobalDimensionHub = ({
   customMap,
   nodeComponents = {},
 }) => {
+  React.useEffect(() => {
+    const activeColor = dimColor || "#00FFFF";
+    const tabId = String(dimensionId || "").toLowerCase();
+
+    // 1. Odpálime globálny systémový event pre celú materskú loď App.jsx
+    window.dispatchEvent(
+      new CustomEvent("nexus_theme_change", {
+        detail: { themeColor: activeColor, activeTab: tabId },
+      }),
+    );
+
+    console.log(
+      `🌌 [GLOBAL DIMENSION HUB]: Aktivovaná dimenzia ${dimensionId} -> Farba: ${activeColor}`,
+    );
+  }, [dimensionId, dimColor]);
+
   const location = useLocation();
   const [userTier, setUserTier] = useState("FREE");
   const [userOc, setUserOc] = useState(0);
@@ -460,9 +475,10 @@ export const GlobalDimensionHub = ({
     const isFirstNode =
       String(nodeId).endsWith("-01") || String(nodeId).endsWith("-1");
 
+    // 🔓 KÁNON V20: Uzol -01 je ukážkový "Trojan Horse" a je VŽDY 100% FREE pre všetky identity!
+    if (isFirstNode) return true;
+
     if (isQuest) {
-      // Quest má prístup výhradne k prvým bezplatným uzlom (-01 / -1)
-      if (isFirstNode) return true;
       return false;
     }
     // 1. Zablokované entity
@@ -572,6 +588,18 @@ export const GlobalDimensionHub = ({
               )}
             </div>
           </div>
+        ) : allNodes.length === 0 ? (
+          <div className="py-12 w-full flex items-center justify-center">
+            <GlobalOfflineNode
+              nodeId={dimensionId}
+              dimColor={finalDimColor}
+              onBack={() => {
+                if (SoundFX && typeof SoundFX.click === "function")
+                  SoundFX.click();
+                window.location.href = "/home";
+              }}
+            />
+          </div>
         ) : (
           <div className="py-8 text-left">
             <header className="mb-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-white/5 pb-8">
@@ -617,6 +645,15 @@ export const GlobalDimensionHub = ({
               </div>
               <div id="nexus-dim-index"></div>
             </header>
+
+            {/* ======================================================================== */}
+            {/* 📢 ADS SLOT 1: BANNER (Horizontálny Upsell Nadradeného Tieru)            */}
+            {/* Umiestnenie: Pod Headerom / Hero sekciou, alebo tesne pod hlavným textom  */}
+            {/* Konverzný cieľ: Predaj TIER členstva (PROMIUM 49 € / OMEGA 490 €)         */}
+            {/* ======================================================================== */}
+            <div className="w-full my-8">
+              <ADS slotKey="BANNER" />
+            </div>
 
             <div className="flex flex-col lg:flex-row gap-8">
               <aside className="w-full lg:w-[280px] shrink-0 space-y-1.5 sticky top-24 z-20 text-left">
@@ -762,7 +799,7 @@ export const GlobalDimensionHub = ({
                         : "flex flex-col gap-4"
                   }`}
                 >
-                  {nodesToRender.map((node) => {
+                  {nodesToRender.map((node, index) => {
                     const isOnline =
                       (typeof NODE_STATUS_REGISTRY !== "undefined" &&
                         NODE_STATUS_REGISTRY[node.id] === "ONLINE") ||
@@ -786,9 +823,9 @@ export const GlobalDimensionHub = ({
                       : 0;
 
                     return (
-                      <button
-                        key={node.id}
-                        onMouseEnter={triggerHoverSound}
+                      <React.Fragment key={node.id}>
+                        <button
+                          onMouseEnter={triggerHoverSound}
                         onClick={() => {
                           if (!isOnline) {
                             handleNodeClick(node.id);
@@ -1010,6 +1047,12 @@ export const GlobalDimensionHub = ({
                           </>
                         )}
                       </button>
+                      {(index + 1) % 6 === 0 && (
+                        <div className="col-span-full my-4 w-full animate-in fade-in duration-500">
+                          <ADS slotKey="GRID" />
+                        </div>
+                      )}
+                    </React.Fragment>
                     );
                   })}
                 </div>
@@ -1017,19 +1060,31 @@ export const GlobalDimensionHub = ({
             </div>
           </div>
         )}
+        {/* ======================================================================== */}
+{/* 📢 ADS SLOT 3: STICKY (Spodná Kotva / Pre-Footer Terminal)                */}
+{/* Umiestnenie: Na samom spodku stránky, tesne nad globálnou pätou (Footer)  */}
+{/* Konverzný cieľ: B2B/B2P Konverzia – 18 IT Služieb Agentúry Nexus Agency   */}
+{/* ======================================================================== */}
+<div className="w-full mt-16 mb-8">
+  <ADS slotKey="STICKY" />
+</div>
       </div>
-      {/* 1. Lasery, blesky a scroll šípky */}
-      {/* <GlobalComponents dimColor={finalDimColor} themeColor={finalDimColor} /> */}
+
+      {/* 1. Lasery, blesky a scroll šípky vo farbe dimenzie */}
+      {/* <GlobalComponents themeColor={finalDimColor} /> */}
 
       {/* 2. Hamburger výťah nakalibrovaný na aktuálnu dimenziu */}
       <GlobalHamburgerMenu
         activeTab={String(dimensionId || "id00").toLowerCase()}
         themeColor={finalDimColor}
-        dimColor={finalDimColor}
       />
 
       {/* 3. Pätička s VOP a ochranou vo farbe dimenzie */}
-      <GlobalFooter dimColor={finalDimColor} themeColor={finalDimColor} />
+      {/* <GlobalFooter
+        activeTab={String(dimensionId || "id00").toLowerCase()}
+        themeColor={finalDimColor}
+      /> */}
+
       <GlobalPaywallModal
         isOpen={paywallOpen}
         onClose={() => setPaywallOpen(false)}
