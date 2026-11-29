@@ -8,6 +8,8 @@ import { Activity, Copy, Download, Eye, Image as ImageIcon, Lock, Terminal, X } 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { ADS } from "@shared/components/ADS.jsx";
+
 
 const CORE_VERSION = "SYS03-IMG_GALLERY V20.99-FINAL";
 const DIM_COLOR = "#BF00FF";

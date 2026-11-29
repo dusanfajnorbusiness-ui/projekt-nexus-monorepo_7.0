@@ -10,7 +10,6 @@ import { id06OmegaMap as ID06_Map } from "@main-web/data/ID06_OmegaMap.js";
 // 🟢 PRODUKČNÝ KÓD (PRE LOKÁLNE POUŽITIE VO VS CODE A DEPLOYMENT)
 // ============================================================================
 
-/*
 // ============================================================================
 // --- ONLINE UZLY (ID06) - DATA-ABSORBER [100 NODES READY] ---
 // ============================================================================
@@ -138,7 +137,7 @@ import { id06OmegaMap as ID06_Map } from "@main-web/data/ID06_OmegaMap.js";
 // ============================================================================
 // 🔌 KONEKTOR UZLOV (NODE_COMPONENTS REGISTRY)
 // ============================================================================
-// const NODE_COMPONENTS = {
+ const NODE_COMPONENTS = {
 // 📂 SEKCIA A
 // "ID06-01": Node_ID06_01, // [PRO]
 // "ID06-02": Node_ID06_02, // [PRO]
@@ -258,23 +257,13 @@ import { id06OmegaMap as ID06_Map } from "@main-web/data/ID06_OmegaMap.js";
 //   "ID06-98": Node_ID06_98, // [OMEGA]
 //   "ID06-99": Node_ID06_99, // [OMEGA]
 //   "ID06-100": Node_ID06_100, // [OMEGA]
-// };
-*/
+ };
+
 
 export default function ID06_DataAbsorber() {
    return (
      <>
-      <MetaTags 
-        title="DATA-ABSORBER: Akcelerované učenie a Hlboká práca (Deep Work) | NEXUS OS"
-        description="Neviete sa sústrediť na štúdium? DATA-ABSORBER je kognitívna brána pre akcelerované učenie, techniky hlbokej práce (Deep Work) a kognitívny tréning. Premeňte teóriu na tvrdé IT zručnosti."
-        image="https://projekt-nexus.sk/img-nexus/dimenzie/id06-data-absorber.jpg"
-        color="#BF00FF"
-        url="https://projekt-nexus.sk/ID06"
-        ogTitle="DATA-ABSORBER: Tvoja pamäť preteká. Nauč sa kódovať dáta do mozgu"
-        ogDescription="Zasekol si sa v 'Tutorial Hell'? Neustále čítaš, pozeráš videá, no tvoje reálne výsledky sú nulové. Odomkni metódy Hlbokej práce (Deep Work) a akcelerovaného učenia. Premeň teóriu na exekúciu."
-        twitterTitle="DATA-ABSORBER: Tvoja pamäť preteká. Nauč sa kódovať dáta do mozgu"
-        twitterDescription="Zasekol si sa v 'Tutorial Hell'? Neustále študuješ, no nič netvoríš. Odomkni metódy Hlbokej práce (Deep Work) a premeň teóriu na exekúciu."
-      />
+      
       
       <GlobalDimensionHub
         dimensionId="ID06"
@@ -284,125 +273,5 @@ export default function ID06_DataAbsorber() {
         nodeComponents={NODE_COMPONENTS}
       />
     </>
-  );
-}
-
-// ============================================================================
-// 🛑 DOČASNÝ NÁHĽAD (OFFLINE DIMENSION PREVIEW)
-// ============================================================================
-// Tento kód sa zobrazuje, kým je dimenzia zamknutá/offline.
-
-export function OfflineDimensionPreview() {
-  const dimColor = "#BF00FF"; // Fialová farba pre ID06 Data-Absorber
-
-  return (
-    <div className="animate-in fade-in slide-in-from-bottom-4 duration-1000 text-left space-y-6 max-w-5xl mx-auto p-4 md:p-8 font-mono">
-      
-
-      {/* HLAVIČKA (Kompaktná) */}
-      <header className="border-b border-white/10 pb-4">
-        <div className="flex items-center gap-3 mb-2">
-          <span
-            className="bg-black border px-2 py-0.5 text-[10px] font-black uppercase tracking-widest"
-            style={{
-              borderColor: dimColor,
-              color: dimColor,
-              boxShadow: `0 0 10px ${dimColor}40`,
-            }}
-          >
-            ID06 // Data-Absorber
-          </span>
-          <span className="text-white/20 text-[9px] uppercase tracking-[4px]">
-            Offline_Dimension
-          </span>
-        </div>
-        <h1 className="text-3xl md:text-5xl font-black text-white uppercase tracking-tighter italic">
-          Data{" "}
-          <span className="not-italic" style={{ color: dimColor }}>
-            Absorber
-          </span>
-        </h1>
-      </header>
-
-      {/* SYSTÉMOVÝ BOX */}
-      <div className="bg-black/40 border border-white/5 p-6 rounded-2xl flex flex-col md:flex-row gap-6 items-center">
-        <div className="flex-1">
-          <h3 className="text-white font-black uppercase tracking-widest text-xs mb-2 flex items-center gap-2">
-            <Cpu size={14} style={{ color: dimColor }} /> Systémová Architektúra
-          </h3>
-          <p className="text-zinc-400 text-xs leading-relaxed italic">
-            "Kognitívna brána k poznaniu. Metódy hlbokej práce (Deep Work) a
-            kognitívny tréning. Dekódovanie surových dát a využitie
-            neuroplasticity. Premena informácie na prežitú vedomosť. Extrakcia
-            užitočného kódu z mŕtvych zdrojov."
-          </p>
-        </div>
-        <div className="shrink-0 flex flex-col items-center opacity-40">
-          <Lock size={24} className="mb-2" style={{ color: dimColor }} />
-          <p className="text-[9px] uppercase tracking-[3px]">
-            Čaká na dekompresiu
-          </p>
-        </div>
-      </div>
-
-      {/* DYNAMICKÝ VÝPIS OMEGA MAPY (100 Uzlov) */}
-      <div className="mt-8 border border-white/10 rounded-2xl bg-[#030507] overflow-hidden shadow-2xl">
-        <div className="bg-white/5 p-4 border-b border-white/10 flex items-center gap-3">
-          <Database size={16} style={{ color: dimColor }} />
-          <h3 className="text-white text-xs font-black uppercase tracking-widest">
-            Predikovaná Omega Mapa (100 Uzlov)
-          </h3>
-        </div>
-
-        {/* Scrollable zoznam */}
-        <div className="p-4 md:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 h-[50vh] min-h-[400px] overflow-y-auto custom-scrollbar">
-          {ID06_Map?.sections?.map((sec) => (
-            <div key={sec.sectionId} className="space-y-4">
-              <h4
-                className="text-[10px] font-black uppercase tracking-widest border-b border-white/5 pb-2"
-                style={{ color: dimColor }}
-              >
-                SEKCIA {sec.sectionId}: {sec.sectionTitle}
-              </h4>
-              <ul className="space-y-2">
-                {sec.nodes?.map((node, nodeIdx) => {
-                  let badgeColor = "#00FFFF";
-                  if (node.tier === "PRO") badgeColor = "#39FF14";
-                  if (node.tier === "OMEGA") badgeColor = "#FFD700";
-
-                  return (
-                    <li
-                      key={node.id || `node-\${nodeIdx}`} // 👈 TENTO RIADOK ZMAŽE REACT ERROR
-                      className="text-[10px] flex items-start gap-2"
-                    >
-                      <span
-                        className="text-[8px] px-1 py-0.5 rounded border shrink-0 font-bold"
-                        style={{ borderColor: badgeColor, color: badgeColor }}
-                      >
-                        {node.tier}
-                      </span>
-                      <span className="text-zinc-500 leading-tight">
-                        <span className="text-zinc-300 font-bold mr-1">
-                          {node.id.split("-")}.
-                        </span>
-                        {node.title}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* 3. Globálne Hamburger Menu (Už neviditeľný plynulý plávajúci tón) */}
-      <GlobalHamburgerMenu activeTab="id06" themeColor={dimColor} />
-
-      <footer className="pt-10 opacity-20 text-[9px] uppercase tracking-widest text-center">
-        DESIGNED BY | SERGEANT [CORE] DUŠAN FAJNOR <br />
-        PROCESSED BY GEMINI_AI // NEURAL_LINK_V5 <br />© 2026 NEXUS PROTOCOL.
-      </footer>
-    </div>
   );
 }

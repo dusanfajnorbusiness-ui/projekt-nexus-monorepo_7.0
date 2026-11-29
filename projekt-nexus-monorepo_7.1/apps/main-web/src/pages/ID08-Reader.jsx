@@ -250,20 +250,12 @@ const NODE_COMPONENTS = {
   // "ID08-100": Node_ID08_100, // [OMEGA]
 };
 
+
+
 export default function ID08_EmptyBook() {
   return (
     <>
-      {/* <MetaTags
-        title="EMPTY-BOOK: Sémantická knižnica, osobný rozvoj a recenzie | NEXUS OS"
-        description="Trpíte informačným preťažením? EMPTY-BOOK je sémantická knižnica a databáza 350+ dekomprimovaných kníh (Osho, Tolle, Jung). Naučte sa čítať do hĺbky, odučte sa balast a aplikujte prežitú pravdu do praxe."
-        image="https://projekt-nexus.sk/img-nexus/dimenzie/id08-empty-book.jpg"
-        color="#00FFFF"
-        url="https://projekt-nexus.sk/ID08"
-        ogTitle="EMPTY-BOOK: Čítaš stovky kníh, no tvoja realita sa nemení"
-        ogDescription="Máš prečítanú celú knižnicu osobného rozvoja, no tvoj systém stále hlási Error. Trpíš kognitívnym preťažením. Odomkni databázu sémanticky dekomprimovaných mŕtvych kníh. Oduč sa informačný balast a nájdi pravdu v tichu."
-        twitterTitle="EMPTY-BOOK: Čítaš stovky kníh, no tvoja realita sa nemení"
-        twitterDescription="Máš prečítanú celú knižnicu, no tvoj systém stále hlási Error. Odomkni databázu sémanticky dekomprimovaných kníh a oduč sa informačný balast."
-      /> */}
+     
 
       <GlobalDimensionHub
         dimensionId="ID08"
@@ -273,122 +265,5 @@ export default function ID08_EmptyBook() {
         nodeComponents={NODE_COMPONENTS}
       />
     </>
-  );
-}
-// ============================================================================
-// 🛑 DOČASNÝ NÁHĽAD (OFFLINE DIMENSION PREVIEW)
-// ============================================================================
-// Tento kód sa zobrazuje, kým je dimenzia zamknutá/offline.
-
-export function OfflineDimensionPreview() {
-  const dimColor = "#00FFFF"; // Cyan
-
-  return (
-    <div className="animate-in fade-in slide-in-from-bottom-4 duration-1000 text-left space-y-6 max-w-5xl mx-auto p-4 md:p-8 font-mono">
-      {/* HLAVIČKA (Kompaktná) */}
-      <header className="border-b border-white/10 pb-4">
-        <div className="flex items-center gap-3 mb-2">
-          <span
-            className="bg-black border px-2 py-0.5 text-[10px] font-black uppercase tracking-widest"
-            style={{
-              borderColor: dimColor,
-              color: dimColor,
-              boxShadow: `0 0 10px ${dimColor}40`,
-            }}
-          >
-            ID08 // Empty-Book Cesta
-          </span>
-          <span className="text-white/20 text-[9px] uppercase tracking-[4px]">
-            Offline_Dimension
-          </span>
-        </div>
-        <h1 className="text-3xl md:text-5xl font-black text-white uppercase tracking-tighter italic">
-          Empty{" "}
-          <span className="not-italic" style={{ color: dimColor }}>
-            Book
-          </span>
-        </h1>
-      </header>
-
-      {/* SYSTÉMOVÝ BOX */}
-      <div className="bg-black/40 border border-white/5 p-6 rounded-2xl flex flex-col md:flex-row gap-6 items-center">
-        <div className="flex-1">
-          <h3 className="text-white font-black uppercase tracking-widest text-xs mb-2 flex items-center gap-2">
-            <BookOpen size={14} style={{ color: dimColor }} /> Sémantická
-            Literárna Databáza
-          </h3>
-          <p className="text-zinc-400 text-xs leading-relaxed italic">
-            "Prázdne zrkadlo poznania. Tu nezhromažďujeme encyklopedické texty.
-            Dekódujeme myšlienky od Osha, Tolleho až po Kiyosakiho na hrubé
-            skripty prítomnosti, premazávame staré knihy a vraciame sa do stavu
-            'Tabula Rasa'."
-          </p>
-        </div>
-        <div className="shrink-0 flex flex-col items-center opacity-40">
-          <Lock size={24} className="mb-2" style={{ color: dimColor }} />
-          <p className="text-[9px] uppercase tracking-[3px]">
-            Čaká na dekompresiu
-          </p>
-        </div>
-      </div>
-
-      {/* DYNAMICKÝ VÝPIS OMEGA MAPY (100 Uzlov) */}
-      <div className="mt-8 border border-white/10 rounded-2xl bg-[#030507] overflow-hidden shadow-2xl">
-        <div className="bg-white/5 p-4 border-b border-white/10 flex items-center gap-3">
-          <Database size={16} style={{ color: dimColor }} />
-          <h3 className="text-white text-xs font-black uppercase tracking-widest">
-            Predikovaná Omega Mapa (100 Uzlov) Cesta
-          </h3>
-        </div>
-
-        {/* Scrollable zoznam */}
-        <div className="p-4 md:p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 h-[50vh] min-h-[400px] overflow-y-auto custom-scrollbar">
-          {ID08_Map?.sections?.map((sec, secIdx) => (
-            <div key={sec.sectionId || secIdx} className="space-y-4">
-              <h4
-                className="text-[10px] font-black uppercase tracking-widest pb-2"
-                style={{
-                  color: dimColor,
-                  borderBottom: `1px solid ${dimColor}40`,
-                }}
-              >
-                SEKCIA {sec.sectionId}: {sec.sectionTitle}
-              </h4>
-              <ul className="space-y-2">
-                {sec.nodes?.map((node, nodeIdx) => {
-                  let badgeColor = "#00FFFF";
-                  if (node.tier === "PRO") badgeColor = "#39FF14";
-                  if (node.tier === "OMEGA") badgeColor = "#FFD700";
-
-                  return (
-                    <li
-                      key={node.id || `node-${sec.sectionId}-${nodeIdx}`}
-                      className="text-[10px] flex items-start gap-2"
-                    >
-                      <span
-                        className="px-1 py-0.5 rounded font-bold shrink-0"
-                        style={{
-                          border: `1px solid ${badgeColor}`,
-                          color: badgeColor,
-                          fontSize: "8px",
-                        }}
-                      >
-                        {node.tier}
-                      </span>
-                      <span className="text-zinc-500 leading-tight">
-                        <span className="text-zinc-300 font-bold mr-1">
-                          {node.id ? node.id.split("-") : nodeIdx + 1}.
-                        </span>
-                        {node.title}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
   );
 }

@@ -1,7 +1,15 @@
 import { SoundFX } from "@shared/utils/SoundEngine.js";
-import { Activity, ArrowLeft, Clock, Film, ShieldAlert, Terminal } from "lucide-react";
+import {
+  Activity,
+  ArrowLeft,
+  Clock,
+  Film,
+  ShieldAlert,
+  Terminal,
+} from "lucide-react";
 import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { ADS } from "@shared/components/ADS.jsx";
 
 const CORE_VERSION = "SYS04-VIDEO_GALLERY V20.0-STANDBY";
 const DIM_COLOR = "#FF0000";
@@ -60,6 +68,15 @@ export const Sys04_VideoGallery = ({
             intier, outier a taktických CoDM herných záznamov pripravených na
             distribúciu do Matrixu.
           </p>
+
+          {/* ======================================================================== */}
+          {/* 📢 ADS SLOT 1: BANNER (Horizontálny Upsell Nadradeného Tieru)            */}
+          {/* Umiestnenie: Pod Headerom / Hero sekciou, alebo tesne pod hlavným textom  */}
+          {/* Konverzný cieľ: Predaj TIER členstva (PROMIUM 49 € / OMEGA 490 €)         */}
+          {/* ======================================================================== */}
+          <div className="w-full my-8">
+            <ADS slotKey="BANNER" />
+          </div>
         </header>
 
         {/* ========================================================================= */}
@@ -111,6 +128,15 @@ export const Sys04_VideoGallery = ({
               </div>
             </div>
 
+            {/* ======================================================================== */}
+            {/* 📢 ADS SLOT 2: GRID (In-Feed Natívna Karta v Mriežke Sektorov)            */}
+            {/* Umiestnenie: Vnútri `.map(...)` zoznamu kariet, napr. po každom 6. uzle    */}
+            {/* Konverzný cieľ: Okamžitý nákup OC Kreditov (500 OC až 16 500 OC)         */}
+            {/* ======================================================================== */}
+            <div className="col-span-full my-4 w-full">
+              <ADS slotKey="GRID" />
+            </div>
+
             <div className="p-4 bg-black/60 border border-white/5 rounded-2xl text-xs text-zinc-400 leading-relaxed space-y-2">
               <p className="text-white font-bold flex items-center gap-2">
                 <ShieldAlert size={14} style={{ color: DIM_COLOR }} />
@@ -130,6 +156,14 @@ export const Sys04_VideoGallery = ({
                 <ArrowLeft size={14} style={{ color: DIM_COLOR }} />
                 Návrat do Matrixu (Home)
               </button>
+            </div>
+            {/* ======================================================================== */}
+            {/* 📢 ADS SLOT 3: STICKY (Spodná Kotva / Pre-Footer Terminal)                */}
+            {/* Umiestnenie: Na samom spodku stránky, tesne nad globálnou pätou (Footer)  */}
+            {/* Konverzný cieľ: B2B/B2P Konverzia – 18 IT Služieb Agentúry Nexus Agency   */}
+            {/* ======================================================================== */}
+            <div className="w-full mt-16 mb-8">
+              <ADS slotKey="STICKY" />
             </div>
           </div>
         </div>

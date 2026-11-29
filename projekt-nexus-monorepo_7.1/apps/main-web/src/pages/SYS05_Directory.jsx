@@ -1,10 +1,3 @@
-import { Sys01_05_Filters } from "@main-web/components/Sys01-05_Filters.jsx";
-// ⚠️ PRIAMY DOVOZ TVOJHO VLASTNÉHO DATASETU Z src/data/sys05_directory.js
-import * as Sys05DataModule from "@main-web/data/sys05_directory.js";
-import { GlobalComponents } from "@shared/components/GlobalComponents.jsx";
-import { SoundFX } from "@shared/utils/SoundEngine.js";
-import { Briefcase, Check, Copy, ExternalLink, Globe, HardDrive, Lock, Mail, Share2, ShoppingCart, Terminal } from "lucide-react";
-import * as LucideIcons from "lucide-react";
 /* eslint-disable no-undef */
 
 // ============================================================================
@@ -13,6 +6,14 @@ import * as LucideIcons from "lucide-react";
 // Status: 100% GROUNDED // CLUSTER & FLAT DATASET ADAPTER // ZERO IMPROVISATION
 // ============================================================================
 
+import { Sys01_05_Filters } from "@main-web/components/Sys01-05_Filters.jsx";
+// ⚠️ PRIAMY DOVOZ TVOJHO VLASTNÉHO DATASETU Z src/data/sys05_directory.js
+import * as Sys05DataModule from "@main-web/data/sys05_directory.js";
+import { GlobalComponents } from "@shared/components/GlobalComponents.jsx";
+import { SoundFX } from "@shared/utils/SoundEngine.js";
+import { Briefcase, Check, Copy, ExternalLink, Globe, HardDrive, Lock, Mail, Share2, ShoppingCart, Terminal } from "lucide-react";
+import * as LucideIcons from "lucide-react";
+import { ADS } from "@shared/components/ADS.jsx";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 
