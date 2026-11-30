@@ -22,4 +22,9 @@
 
 import createViteConfig from "../../vite.config.base.js";
 
-export default createViteConfig(__dirname, 5173);
+const baseConfig = createViteConfig(__dirname, 5173);
+
+export default {
+  ...baseConfig,
+  base: "/blog/", // Alebo "/blog/" podľa tvojho produkčného servera
+};

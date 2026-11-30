@@ -291,6 +291,7 @@ export const GlobalPredFooterNode = ({ nodeId = "UNKNOWN_NODE" }) => {
       }
 
       // 🛑 DEŠTRUKCIA STARÝCH RADAROV A ZLOŽITÝCH PUSH-STATE:
+      actionLock.current = false;
       // Žiadne umelé scrollovanie ani posielanie eventov. Čistý tvrdý presun.
       // Po načítaní /blog preberie kontrolu náš nový NexusRadarEngine.
       if (typeof window !== "undefined") {
