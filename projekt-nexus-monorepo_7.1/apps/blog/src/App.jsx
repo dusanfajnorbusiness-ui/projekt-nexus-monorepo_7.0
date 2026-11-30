@@ -9,21 +9,22 @@
 
 import React from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { HelmetProvider } from "react-helmet-async";
 import BlogPage from "@blog/pages/BlogPage.jsx";
 import SharedPage from "@shared/pages/SharedPage.jsx";
 
-// Automatická detekcia basename: ak bežíme na subdoméne (napr. blog.projekt-nexus.sk) je "", 
-// ak bežíme v podadresári (www.projekt-nexus.sk/blog) je "/blog"
 const isSubpath = typeof window !== "undefined" && window.location.pathname.startsWith("/blog");
 const routerBasename = isSubpath ? "/blog" : "";
 
 export const App = () => (
-  <BrowserRouter basename={routerBasename}>
-    <Routes>
-      <Route path="/" element={<BlogPage />} />
-      <Route path="*" element={<SharedPage nodeTitle="BLOG NODE" subId="404 STANDBY" />} />
-    </Routes>
-  </BrowserRouter>
+  <HelmetProvider>
+    <BrowserRouter basename={routerBasename}>
+      <Routes>
+        <Route path="/" element={<BlogPage />} />
+        <Route path="*" element={<SharedPage nodeTitle="BLOG NODE" subId="404 STANDBY" />} />
+      </Routes>
+    </BrowserRouter>
+  </HelmetProvider>
 );
 
 export default App;
