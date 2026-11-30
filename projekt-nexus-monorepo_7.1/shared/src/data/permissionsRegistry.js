@@ -709,7 +709,7 @@ export const shouldShowAds = (userOrTier = "FREE") => {
 
   // Diagnostická sonda do konzoly
   if (typeof window !== "undefined" && (window.__NEXUS_DEBUG__ || true)) {
-    console.log(`[V20_ADS_GATE] Raw: "${rawTier}" -> Clean: "${cleanTier}" | Rank: ${rank} | ShowAds: ${showAds}`);
+    // console.log(`[V20_ADS_GATE] Raw: "${rawTier}" -> Clean: "${cleanTier}" | Rank: ${rank} | ShowAds: ${showAds}`);
   }
 
   return showAds;
