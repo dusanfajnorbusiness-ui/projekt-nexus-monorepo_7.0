@@ -5,6 +5,7 @@ import { SoundFX } from "@shared/utils/SoundEngine.js";
 import { NexusDB } from "@shared/services/NexusDB_Core.js";
 import { DIMENSIONS } from "@shared/data/nexusConfig.js";
 import { supabase } from "@shared/services/NexusDB_Supabase.js"; // ⚡ Import pre priamu celkovú telemetriu a ochranu lajkov
+import { useNavigate } from "react-router-dom";
 
 const CORE_VERSION =
   "C-GlobalPredFooter V32.8-TELEMETRY (Downward Tooltips & Absolute Time)";
@@ -51,6 +52,7 @@ const NodeTooltip = ({
 
 export const GlobalPredFooterNode = ({ nodeId = "UNKNOWN_NODE" }) => {
   const [postData, setPostData] = useState(null);
+  const navigate = useNavigate(); // 👈 Injektovaný SPA navigátor
 
   // 📊 SÉMANTICKÁ TELEMETRIA UZLA
   const [telemetry, setTelemetry] = useState({
@@ -292,9 +294,11 @@ export const GlobalPredFooterNode = ({ nodeId = "UNKNOWN_NODE" }) => {
 
       // 🛑 DEŠTRUKCIA STARÝCH RADAROV A ZLOŽITÝCH PUSH-STATE:
       actionLock.current = false;
-      // Žiadne umelé scrollovanie ani posielanie eventov. Čistý tvrdý presun.
-      // Po načítaní /blog preberie kontrolu náš nový NexusRadarEngine.
-      if (typeof window !== "undefined") {
+      // 🛡️ ZÁKAZ HARD RELOADU: window.location.href zhadzoval celú kostru main-web/App.jsx!
+      // S navigate("/blog") zostávame vnútri monolitu so zachovanou Globálnou hlavičkou aj footerom.
+      if (typeof navigate === "function") {
+        navigate("/blog");
+      } else if (typeof window !== "undefined") {
         window.location.href = "/blog";
       }
     } catch (err) {
