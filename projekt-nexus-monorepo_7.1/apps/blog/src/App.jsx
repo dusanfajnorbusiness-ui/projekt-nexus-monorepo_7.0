@@ -8,14 +8,22 @@
 // ============================================================================
 
 import React from "react";
-import { Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import BlogPage from "@blog/pages/BlogPage.jsx";
 import SharedPage from "@shared/pages/SharedPage.jsx";
 
+// Automatická detekcia basename: ak bežíme na subdoméne (napr. blog.projekt-nexus.sk) je "", 
+// ak bežíme v podadresári (www.projekt-nexus.sk/blog) je "/blog"
+const isSubpath = typeof window !== "undefined" && window.location.pathname.startsWith("/blog");
+const routerBasename = isSubpath ? "/blog" : "";
+
 export const App = () => (
-  <Routes>
-    <Route path="/" element={<BlogPage />} />
-    <Route path="*" element={<SharedPage nodeTitle="BLOG NODE" subId="404 STANDBY" />} />
-  </Routes>
+  <BrowserRouter basename={routerBasename}>
+    <Routes>
+      <Route path="/" element={<BlogPage />} />
+      <Route path="*" element={<SharedPage nodeTitle="BLOG NODE" subId="404 STANDBY" />} />
+    </Routes>
+  </BrowserRouter>
 );
+
 export default App;
