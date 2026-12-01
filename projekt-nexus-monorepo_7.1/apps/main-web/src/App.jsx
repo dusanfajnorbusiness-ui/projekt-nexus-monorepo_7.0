@@ -443,6 +443,28 @@ export function App() {
     const rawId = String(targetId).trim();
     const cleanId = rawId.replace(/^\//, "");
 
+    const currentHost = typeof window !== "undefined" ? window.location.hostname : "";
+    const isShopSub = currentHost.startsWith("shop.");
+    const cleanKeyLower = cleanId.toLowerCase();
+
+    // 🛡️ AK SME NA SUBDOMÉNE SHOP A CIEĽOVÝ CIEĽ NIE JE SHOP:
+    // Okamžitý presun na hlavnú doménu projekt-nexus.sk (unikáme zo subdomény)!
+    if (isShopSub && cleanKeyLower !== "shop") {
+      let targetPath = cleanKeyLower === "home" ? "" : cleanKeyLower;
+      
+      // Ošetrenie pre ID dimenzie (ID00 - ID15)
+      const idMatchEscape = cleanId.match(/^id[\s_-]?(\d{2})$/i);
+      if (idMatchEscape) {
+        targetPath = `ID${idMatchEscape}`;
+      }
+
+      // Odstránime prefix "shop." a získame materskú doménu (projekt-nexus.sk alebo localhost:5173)
+      const rootDomain = currentHost.replace(/^shop\./, "");
+      const protocol = window.location.protocol;
+      window.location.href = `${protocol}//${rootDomain}/${targetPath}`;
+      return;
+    }
+
     // 🎯 1. AGENCY (OSTRÁ SUBDOMÉNA Z VIZITIEK)
     if (cleanId.toLowerCase() === "agency") {
       window.location.href =
