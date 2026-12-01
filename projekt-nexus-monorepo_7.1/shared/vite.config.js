@@ -1,7 +1,7 @@
 /* eslint-disable no-undef */
 // ============================================================================
 // 👑 PROJECT NEXUS — OS GENESIS EDITION (V20 SUBDOMAINS NETWORK CONFIG)
-// Súbor: apps/subdomena_[XX]/vite.config.js
+// Súbor: @shared/[XX]/vite.config.js
 // Status: 100% GROUNDED // UNIFIKOVANÝ PORT MATRIX [51800 - 51815]
 // ============================================================================
 // 📡 REGISTER PORTOV SUBDOMÉN OS GENESIS:
@@ -20,6 +20,17 @@
 // shared (51900)
 // ============================================================================
 
-import createViteConfig from "../config/vite.config.base.js";
+import { defineConfig, mergeConfig } from "vite";
+import createViteConfig from "../vite.config.base.js";
 
-export default createViteConfig(__dirname, 51900);
+const baseConfig = createViteConfig(__dirname, 51900);
+
+export default defineConfig(
+  mergeConfig(baseConfig, {
+    base: "/shared/",
+    build: {
+      outDir: "dist",
+      emptyOutDir: true
+    }
+  })
+);

@@ -15,41 +15,18 @@ import { supabase } from "@shared/services/NexusDB_Supabase.js";
  * ============================================================================
  */
 
-import { getApp, getApps, initializeApp } from "firebase/app";
-import { getAuth } from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
-
-const isLocalhost =
-  typeof window !== "undefined" && window.location.hostname === "localhost";
-
-export const APP_ID = "nexus-system";
-
 // 👑 SUPABASE IS THE ONLY ACTIVE PROVIDER IN OS GENESIS V20
 export { supabase };
 
 // ============================================================================
-// 🔴 FIREBASE CORE (Bezpečne načítava vlastný kľúč, nie Gemini!)
+// 🛡️ DEFENZÍVNY GHOST SHIELD: LEGACY FIREBASE MOCK (V20 PROTOKOL EXODUS)
+// Zabezpečuje, že žiadny súbor v monorepe nepadne na chýbajúce exporty,
+// pričom úplne eliminuje zlyhanie Rollup buildera na balíku "firebase/app".
 // ============================================================================
-const getSafeFirebaseKey = () => {
-  if (typeof import.meta !== "undefined" && import.meta.env) {
-    return (
-      import.meta.env.VITE_FIREBASE_API_KEY ||
-      import.meta.env.REACT_APP_FIREBASE_API_KEY ||
-      "placeholder-firebase-key"
-    );
-  }
-  if (typeof process !== "undefined" && process.env) {
-    return (
-      process.env.VITE_FIREBASE_API_KEY ||
-      process.env.REACT_APP_FIREBASE_API_KEY ||
-      "placeholder-firebase-key"
-    );
-  }
-  return "placeholder-firebase-key";
-};
+export const APP_ID = "nexus-system";
 
-let firebaseConfig = {
-  apiKey: getSafeFirebaseKey(),
+export const firebaseConfig = {
+  apiKey: "legacy-nexus-core-key",
   authDomain: "nexus-core-2mb.firebaseapp.com",
   projectId: "nexus-core-2mb",
   storageBucket: "nexus-core-2mb.firebasestorage.app",
@@ -57,24 +34,18 @@ let firebaseConfig = {
   appId: "1:906269523308:web:a4d4b70b03a03804570749",
 };
 
-console.log(
-  "🛡️ [NEXUS CONFIG]: Firebase Shield Active | Key Status:",
-  firebaseConfig.apiKey !== "placeholder-firebase-key"
-    ? "LIVE_KEY"
-    : "FALLBACK_KEY",
-);
+// Bezpečné Ghost objekty pre zachovanie spätnej kompatibility naprieč celým systémom
+export const appCore = { name: "nexus-system-legacy-stub" };
+export const authCore = {
+  currentUser: null,
+  onAuthStateChanged: (callback) => {
+    if (typeof callback === "function") callback(null);
+    return () => {};
+  },
+};
+export const dbCore = {};
 
-export const appCore = !getApps().length
-  ? initializeApp(firebaseConfig)
-  : getApp();
-export const authCore = getAuth(appCore);
-export const dbCore = getFirestore(appCore);
-// Pôvodný riadok 73 (export const APP\_ID = ...) vymazaný, premenná je už deklarovaná na vrchu súboru.
-console.log(
-  "🛡️ [NEXUS CONFIG]: SSOT Register zosynchronizovaný bez duplicity.",
-);
-
-// 🛑 SUPABASE KLON BOL ÚPLNE VYMAZANÝ Z TOHTO SÚBORU (Žiadny process.env pre Supabase, žiadny createClient)
+console.log("🛡️ [NEXUS CONFIG]: Firebase Ghost Shield Active // Supabase SSOT Nominal");
 
 // ============================================================================
 // 🎨 CENTRÁLNY REGISTER DIMENZIÍ A FARIEB (Definitívny Fix pre HomePage a Blog)

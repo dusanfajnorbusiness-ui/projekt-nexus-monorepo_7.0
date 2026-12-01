@@ -1,7 +1,7 @@
 /* eslint-disable no-undef */
 // ============================================================================
 // 👑 PROJECT NEXUS — OS GENESIS EDITION (V20 SUBDOMAINS NETWORK CONFIG)
-// Súbor: apps/subdomena_[XX]/vite.config.js
+// Súbor: /vite.config.js
 // Status: 100% GROUNDED // UNIFIKOVANÝ PORT MATRIX [51800 - 51815]
 // ============================================================================
 // 📡 REGISTER PORTOV SUBDOMÉN OS GENESIS:
@@ -40,7 +40,10 @@ const getGitCommitHash = () => {
 // ============================================================================
 
 export const createViteConfig = (appDir, port = 5173) => {
-  const rootDir = path.resolve(appDir, "../../");
+  // Ak je cesta vnútri "apps", ideme o 2 poschodia vyššie, inak (pre shared) len o 1 poschodie
+  const rootDir = appDir.includes("apps")
+    ? path.resolve(appDir, "../../")
+    : path.resolve(appDir, "../");
   const currentGitHash = getGitCommitHash();
 
   return defineConfig({

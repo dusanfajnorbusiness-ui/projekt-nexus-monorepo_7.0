@@ -1,21 +1,56 @@
 /* eslint-disable no-undef */
 
 // ============================================================================
-// 👑 PROJECT NEXUS — OS GENESIS EDITION (SUBDOMAIN ROUTING APP V20.95)
+// 👑 PROJECT NEXUS — OS GENESIS EDITION (UPLINK NODE ROUTER V20.95)
 // Súbor: apps/uplink/src/App.jsx
-// Status: 100% GROUNDED // ROUTING MATRIX FOR SUBDOMAIN
-// CORE_VERSION: APP-ROUTER-V20.95
+// Status: 100% GROUNDED // UNIFIED UNIVERSAL ROUTER V20
+// CORE_VERSION: UPLINK-ROUTER-V20.95
 // ============================================================================
 
 import React from "react";
 import { Route, Routes } from "react-router-dom";
-import UplinkModal from "@uplink/pages/UplinkModal.jsx";
-import SharedPage from "@shared/pages/SharedPage.jsx";
+import UplinkModal from "./pages/UplinkModal.jsx";
 
-export const App = () => (
-  <Routes>
-    <Route path="/" element={<UplinkModal />} />
-    <Route path="*" element={<SharedPage nodeTitle="UPLINK NODE" subId="404 STANDBY" />} />
-  </Routes>
-);
+export const App = ({
+  setActiveTab,
+  userState,
+  setUserState,
+  themeColor,
+  setThemeColor,
+  onThemeChange
+}) => {
+  return (
+    <Routes>
+      {/* 1. Hlavný vstup Uplinku / Login Modal */}
+      <Route
+        index
+        element={
+          <UplinkModal
+            setActiveTab={setActiveTab}
+            userState={userState}
+            setUserState={setUserState}
+            themeColor={themeColor}
+            setThemeColor={setThemeColor}
+            onThemeChange={onThemeChange}
+          />
+        }
+      />
+
+      {/* 2. Univerzálny chytač pre callbacky a stavy */}
+      <Route
+        path="/*"
+        element={
+          <UplinkModal
+            setActiveTab={setActiveTab}
+            userState={userState}
+            setUserState={setUserState}
+            themeColor={themeColor}
+            setThemeColor={setThemeColor}
+            onThemeChange={onThemeChange}
+          />
+        }
+      />
+    </Routes>
+  );
+};
 export default App;

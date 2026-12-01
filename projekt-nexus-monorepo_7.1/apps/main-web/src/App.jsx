@@ -169,8 +169,8 @@ export function getSubIdFromHostname() {
 
   // 1. ZÁKLADNÁ DETEKCIA Z URL TRASY (/sub-00 až /sub-15) PRE REDIRECT
   const pathMatch = pathname.match(/\/sub-(\d{2})/);
-  if (pathMatch && pathMatch) {
-    return `SUB ${pathMatch}`;
+  if (pathMatch && pathMatch[1]) {
+    return `SUB ${pathMatch[1]}`;
   }
 
   // 2. MAIN-WEB JE VÝHRADNE HLAVNÝ PORTÁL -> VŽDY VRACIA NULL
