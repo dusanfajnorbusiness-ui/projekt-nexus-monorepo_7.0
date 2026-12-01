@@ -1,61 +1,256 @@
-
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
   "outputDirectory": "apps/main-web/dist",
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "uplink.projekt-nexus.sk"
+        }
+      ],
+      "destination": "https://projekt-nexus.sk/login",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "shop.projekt-nexus.sk"
+        }
+      ],
+      "destination": "[suspicious link removed]*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "agency.projekt-nexus.sk"
+        }
+      ],
+      "destination": "[suspicious link removed]*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "admin.projekt-nexus.sk"
+        }
+      ],
+      "destination": "[suspicious link removed]*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "operators.projekt-nexus.sk"
+        }
+      ],
+      "destination": "[suspicious link removed]*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "settings.projekt-nexus.sk"
+        }
+      ],
+      "destination": "[suspicious link removed]*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "mentor.projekt-nexus.sk"
+        }
+      ],
+      "destination": "https://projekt-nexus.sk/sub-00/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "personal.projekt-nexus.sk"
+        }
+      ],
+      "destination": "https://projekt-nexus.sk/sub-01/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "work.projekt-nexus.sk"
+        }
+      ],
+      "destination": "https://projekt-nexus.sk/sub-02/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "finance.projekt-nexus.sk"
+        }
+      ],
+      "destination": "https://projekt-nexus.sk/sub-03/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "business.projekt-nexus.sk"
+        }
+      ],
+      "destination": "https://projekt-nexus.sk/sub-04/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "investments.projekt-nexus.sk"
+        }
+      ],
+      "destination": "https://projekt-nexus.sk/sub-05/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "study.projekt-nexus.sk"
+        }
+      ],
+      "destination": "https://projekt-nexus.sk/sub-06/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "professional.projekt-nexus.sk"
+        }
+      ],
+      "destination": "https://projekt-nexus.sk/sub-07/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "reader.projekt-nexus.sk"
+        }
+      ],
+      "destination": "https://projekt-nexus.sk/sub-08/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "player.projekt-nexus.sk"
+        }
+      ],
+      "destination": "https://projekt-nexus.sk/sub-09/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "home.projekt-nexus.sk"
+        }
+      ],
+      "destination": "https://projekt-nexus.sk/sub-10/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "recovery.projekt-nexus.sk"
+        }
+      ],
+      "destination": "https://projekt-nexus.sk/sub-11/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "codex.projekt-nexus.sk"
+        }
+      ],
+      "destination": "https://projekt-nexus.sk/sub-12/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "habits.projekt-nexus.sk"
+        }
+      ],
+      "destination": "https://projekt-nexus.sk/sub-13/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.projekt-nexus.sk"
+        }
+      ],
+      "destination": "https://projekt-nexus.sk/sub-14/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "death.projekt-nexus.sk"
+        }
+      ],
+      "destination": "https://projekt-nexus.sk/sub-15/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
-      "source": "/assets/(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "agency.projekt-nexus.sk"
-        }
-      ],
-      "destination": "/agency/assets/$1"
-    },
-    {
       "source": "/(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "agency.projekt-nexus.sk"
-        }
-      ],
-      "destination": "/agency/$1"
-    },
-    {
-      "source": "/(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "agency.projekt-nexus.sk"
-        }
-      ],
-      "destination": "/agency/index.html"
-    },
-    { "source": "/sub-00", "destination": "/index.html" },
-    { "source": "/sub-00/(.*)", "destination": "/index.html" },
-    { "source": "/sub-(.*)", "destination": "/index.html" },
-    { "source": "/subdomeny", "destination": "/index.html" },
-    { "source": "/subdomeny/(.*)", "destination": "/index.html" },
-    { "source": "/subdomains", "destination": "/index.html" },
-    { "source": "/subdomains/(.*)", "destination": "/index.html" },
-    { "source": "/agency", "destination": "/agency/index.html" },
-    { "source": "/agency/(.*)", "destination": "/agency/index.html" },
-
-    { "source": "/shop", "destination": "/index.html" },
-    { "source": "/shop/(.*)", "destination": "/index.html" },
-    { "source": "/operators", "destination": "/index.html" },
-    { "source": "/operators/(.*)", "destination": "/index.html" },
-    { "source": "/settings", "destination": "/index.html" },
-    { "source": "/settings/(.*)", "destination": "/index.html" },
-    { "source": "/admin", "destination": "/index.html" },
-    { "source": "/admin/(.*)", "destination": "/index.html" },
-    { "source": "/uplink", "destination": "/index.html" },
-    { "source": "/uplink/(.*)", "destination": "/index.html" },
-    { "source": "/blog", "destination": "/index.html" },
-    { "source": "/blog/(.*)", "destination": "/index.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
+      "destination": "/index.html"
+    }
   ]
 }

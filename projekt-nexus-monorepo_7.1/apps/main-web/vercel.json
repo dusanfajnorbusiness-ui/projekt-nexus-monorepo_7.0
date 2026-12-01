@@ -1,21 +1,13 @@
 {
-  "$schema": "[suspicious link removed]",
+  "buildCommand": "npm run build",
+  "outputDirectory": "apps/main-web/dist",
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/subdomeny/:path*",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/subdomains/:path*",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/sub-:match*",
-      "destination": "/",
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "shop.projekt-nexus.sk" }],
+      "destination": "/shop/:path*",
       "permanent": true
     }
   ],
