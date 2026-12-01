@@ -414,6 +414,20 @@ export function App() {
           displayName: "GUEST_ENTITY",
         },
   );
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const host = window.location.hostname;
+      // Ak operátor prišiel na shop.projekt-nexus.sk, okamžite ho prepojíme na materskú loď /shop
+      if (host.startsWith("shop.")) {
+        const rootDomain = host.replace(/^shop\./, "");
+        const protocol = window.location.protocol;
+        const currentPath = window.location.pathname === "/" ? "/shop" : window.location.pathname;
+        window.location.replace(`${protocol}//${rootDomain}${currentPath}`);
+      }
+    }
+  }, []);
+
   const [themeColor, setThemeColor] = useState("#39FF14");
   // const [isSystemLogOpen, setIsSystemLogOpen] = useState(false);
   const [isLogModalOpen, setIsLogModalOpen] = useState(false);
@@ -433,6 +447,8 @@ export function App() {
     return "home";
   });
 
+
+
   const navigateTo = (targetId) => {
     if (!targetId) return;
     try {
@@ -447,18 +463,16 @@ export function App() {
     const isShopSub = currentHost.startsWith("shop.");
     const cleanKeyLower = cleanId.toLowerCase();
 
-    // 🛡️ AK SME NA SUBDOMÉNE SHOP A CIEĽOVÝ CIEĽ NIE JE SHOP:
-    // Okamžitý presun na hlavnú doménu projekt-nexus.sk (unikáme zo subdomény)!
-    if (isShopSub && cleanKeyLower !== "shop") {
+    // 🛡️ V20 ABSOLÚTNY ÚNIK: Ak sme na subdoméne shop., KAŽDÉ tlačidlo (aj Shop)
+    // okamžite presmerujeme na čistú materskú doménu projekt-nexus.sk/<tlačidlo>!
+    if (isShopSub) {
       let targetPath = cleanKeyLower === "home" ? "" : cleanKeyLower;
       
-      // Ošetrenie pre ID dimenzie (ID00 - ID15)
       const idMatchEscape = cleanId.match(/^id[\s_-]?(\d{2})$/i);
       if (idMatchEscape) {
         targetPath = `ID${idMatchEscape}`;
       }
 
-      // Odstránime prefix "shop." a získame materskú doménu (projekt-nexus.sk alebo localhost:5173)
       const rootDomain = currentHost.replace(/^shop\./, "");
       const protocol = window.location.protocol;
       window.location.href = `${protocol}//${rootDomain}/${targetPath}`;
