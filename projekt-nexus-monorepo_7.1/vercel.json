@@ -1,10 +1,14 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
   "outputDirectory": "apps/main-web/dist",
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    {
+      "source": "/shop/shop/:match*",
+      "destination": "/shop/:match*",
+      "permanent": true
+    },
     {
       "source": "/:path*",
       "has": [
@@ -18,9 +22,65 @@
     }
   ],
   "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+    { "source": "/shop/apps/:match*", "destination": "/index.html" },
+    { "source": "/shop/apps", "destination": "/index.html" },
+    { "source": "/shop/audios/:match*", "destination": "/index.html" },
+    { "source": "/shop/audios", "destination": "/index.html" },
+    { "source": "/shop/documents/:match*", "destination": "/index.html" },
+    { "source": "/shop/documents", "destination": "/index.html" },
+    { "source": "/shop/images/:match*", "destination": "/index.html" },
+    { "source": "/shop/images", "destination": "/index.html" },
+    { "source": "/shop/videos/:match*", "destination": "/index.html" },
+    { "source": "/shop/videos", "destination": "/index.html" },
+    { "source": "/shop/:match*", "destination": "/index.html" },
+    { "source": "/shop", "destination": "/index.html" },
+
+    { "source": "/operators/:match*", "destination": "/index.html" },
+    { "source": "/operators", "destination": "/index.html" },
+    { "source": "/operator/:match*", "destination": "/index.html" },
+
+    { "source": "/agency/:match*", "destination": "/index.html" },
+    { "source": "/agency", "destination": "/index.html" },
+
+    { "source": "/blog/:match*", "destination": "/index.html" },
+    { "source": "/blog", "destination": "/index.html" },
+
+    { "source": "/settings/:match*", "destination": "/index.html" },
+    { "source": "/settings", "destination": "/index.html" },
+
+    { "source": "/admin/:match*", "destination": "/index.html" },
+    { "source": "/admin", "destination": "/index.html" },
+
+    { "source": "/ID:id(\\d{2})/:match*", "destination": "/index.html" },
+    { "source": "/ID:id(\\d{2})", "destination": "/index.html" },
+
+    { "source": "/sub-:id(\\d{2})/:match*", "destination": "/index.html" },
+    { "source": "/sub-:id(\\d{2})", "destination": "/index.html" },
+    { "source": "/sub-:match*", "destination": "/index.html" },
+
+    { "source": "/uplink/:match*", "destination": "/index.html" },
+    { "source": "/uplink", "destination": "/index.html" },
+    { "source": "/uplinkmodal/:match*", "destination": "/index.html" },
+
+    { "source": "/nexus_directory/:match*", "destination": "/index.html" },
+    { "source": "/nexus_directory", "destination": "/index.html" },
+    { "source": "/nexus_img_gallery/:match*", "destination": "/index.html" },
+    { "source": "/nexus_img_gallery", "destination": "/index.html" },
+    { "source": "/nexus_video_gallery/:match*", "destination": "/index.html" },
+    { "source": "/nexus_video_gallery", "destination": "/index.html" },
+    { "source": "/video_mentoring/:match*", "destination": "/index.html" },
+    { "source": "/video_mentoring", "destination": "/index.html" },
+    { "source": "/video_nodes/:match*", "destination": "/index.html" },
+    { "source": "/video_nodes", "destination": "/index.html" },
+    { "source": "/sys05-directory/:match*", "destination": "/index.html" },
+    { "source": "/sys05-directory", "destination": "/index.html" },
+
+    { "source": "/links/:match*", "destination": "/index.html" },
+    { "source": "/home/:match*", "destination": "/index.html" },
+    { "source": "/login", "destination": "/index.html" },
+    { "source": "/privacy", "destination": "/index.html" },
+    { "source": "/vop", "destination": "/index.html" },
+
+    { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

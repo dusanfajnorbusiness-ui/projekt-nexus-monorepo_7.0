@@ -20,11 +20,13 @@ export const GlobalKeyboard = () => {
 
       // Ak je klávesnica vysunutá (> 150px)
       if (keyboardHeight > 150) {
-        document.documentElement.style.setProperty(
-          "--keyboard-height",
-          `${keyboardHeight}px`,
-        );
-        document.documentElement.classList.add("keyboard-active");
+        if (typeof document !== "undefined" && document.documentElement?.style) {
+          document.documentElement.style.setProperty(
+            "--keyboard-height",
+            `${keyboardHeight}px`,
+          );
+          document.documentElement.classList?.add?.("keyboard-active");
+        }
 
         // Automatické posunutie aktívneho inputu do zorného poľa (Scroll-into-view)
         const activeEl = document.activeElement;
@@ -37,9 +39,10 @@ export const GlobalKeyboard = () => {
           }, 100);
         }
       } else {
-        document.documentElement.style.setProperty("--keyboard-height", "0px");
-        document.documentElement.classList.remove("keyboard-active");
-      }
+        if (typeof document !== "undefined" && document.documentElement?.style) {
+          document.documentElement.style.setProperty("--keyboard-height", "0px");
+          document.documentElement.classList?.remove?.("keyboard-active");
+        }}
     };
 
     // Lapač pre dotyky a focus
