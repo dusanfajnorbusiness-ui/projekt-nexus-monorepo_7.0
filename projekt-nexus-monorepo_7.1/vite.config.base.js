@@ -44,7 +44,7 @@ export const createViteConfig = (appDir, port = 5173) => {
   const currentGitHash = getGitCommitHash();
 
   return defineConfig({
-    base: "./",
+    base: "/",
     root: appDir,
     define: {
       "import.meta.env.VITE_GIT_COMMIT_HASH": JSON.stringify(currentGitHash),

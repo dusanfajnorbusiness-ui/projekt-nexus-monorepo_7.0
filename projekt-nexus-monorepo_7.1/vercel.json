@@ -43,12 +43,19 @@
     { "source": "/subdomains/(.*)", "destination": "/index.html" },
     { "source": "/agency", "destination": "/agency/index.html" },
     { "source": "/agency/(.*)", "destination": "/agency/index.html" },
-    { "source": "/shop/(.*)", "destination": "/shop/index.html" },
-    { "source": "/operators/(.*)", "destination": "/operators/index.html" },
-    { "source": "/settings/(.*)", "destination": "/settings/index.html" },
-    { "source": "/admin/(.*)", "destination": "/admin/index.html" },
-    { "source": "/uplink/(.*)", "destination": "/uplink/index.html" },
-    { "source": "/blog/(.*)", "destination": "/blog/index.html" },
+
+    { "source": "/shop", "destination": "/index.html" },
+    { "source": "/shop/(.*)", "destination": "/index.html" },
+    { "source": "/operators", "destination": "/index.html" },
+    { "source": "/operators/(.*)", "destination": "/index.html" },
+    { "source": "/settings", "destination": "/index.html" },
+    { "source": "/settings/(.*)", "destination": "/index.html" },
+    { "source": "/admin", "destination": "/index.html" },
+    { "source": "/admin/(.*)", "destination": "/index.html" },
+    { "source": "/uplink", "destination": "/index.html" },
+    { "source": "/uplink/(.*)", "destination": "/index.html" },
+    { "source": "/blog", "destination": "/index.html" },
+    { "source": "/blog/(.*)", "destination": "/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
